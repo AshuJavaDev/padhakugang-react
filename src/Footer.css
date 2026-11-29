@@ -1,0 +1,8 @@
+.pg-footer, .pg-footer * { box-sizing: border-box; }
+.pg-footer { width: 100%; min-width: 0; padding: 24px 14px; border-top: 1px solid #e7e9f0; background: #f9f7fd; color: #4f566b; text-align: center; font-size: 14px; line-height: 1.6; overflow-wrap: anywhere; }
+.pg-footer-links { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; column-gap: 9px; row-gap: 4px; margin-bottom: 14px; }
+.pg-footer a { color: #7400d8; text-decoration: underline; text-underline-offset: 2px; }
+.pg-footer a:focus-visible { outline: 3px solid #8900ff; outline-offset: 3px; }
+.pg-footer p { max-width: 760px; margin: 8px auto; }
+.pg-footer .pg-footer-copyright { margin: 16px auto 0; font-weight: 650; }
+@media (max-width: 360px) { .pg-footer { padding: 20px 10px; } .pg-footer-links { column-gap: 7px; } }
