@@ -22,3 +22,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Claude Code session diary — private notes, keep out of this PUBLIC repo
+docs/session-log.md
