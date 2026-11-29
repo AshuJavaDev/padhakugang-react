@@ -40,6 +40,7 @@ function App() {
         <Route path="/about" element={<InfoPage pageKey="about" />} />
         <Route path="/panelists" element={<HubRedirect query="?p=samarth&officer=1" />} />
         <Route path="/mock" element={<HubRedirect query="?p=samarth" />} />
+        <Route path="/ask" element={<HubRedirect query="?p=samarth&tab=ask" />} />
       </Routes>
       <Footer />
     </div>
