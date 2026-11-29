@@ -1,89 +1,166 @@
+import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
+import { ROOMS } from "./rooms";
+import { API_URL } from "./config";
+import "./Home.css";
 
+const WORLDS = [
+  { id: "SCHOOL", title: "School", icon: "📚" },
+  { id: "SENIOR", title: "Class 11–12 & NEET/JEE", icon: "🎯" },
+  { id: "COMPETITIVE", title: "Competitive exams", icon: "🏛️" },
+];
 
+const FEATURES = [
+  { icon: "💬", title: "Live study rooms", description: "Meet students preparing for your exam." },
+  { icon: "🙋", title: "Ask a Mentor", description: "Send a question and check your answer with your code." },
+  { icon: "📁", title: "Notes & files", description: "Share notes, search files and find ⭐ important files." },
+  { icon: "🔒", title: "Private messages", description: "Chat one-to-one with Privacy Mode." },
+];
 
-import {useState, useEffect} from 'react'
+function Home() {
+  const [liveCount, setLiveCount] = useState(null);
 
-function StudyRoom(props) {
-  
-  useEffect( () =>  {
-    console.log(props.name + " loaded!")
-  }, [])
-  
+  useEffect(() => {
+    let active = true;
+    let controller = null;
+
+    async function loadParticipants() {
+      if (controller) controller.abort();
+      const currentController = new AbortController();
+      controller = currentController;
+
+      const responses = await Promise.allSettled(
+        ROOMS.map(async (room) => {
+          const response = await fetch(
+            `${API_URL}/api/rooms/${room.id}/participants`,
+            { signal: currentController.signal }
+          );
+          if (!response.ok) throw new Error("Could not load participants");
+          const participants = await response.json();
+          if (!Array.isArray(participants)) throw new Error("Invalid participant list");
+          return participants.length;
+        })
+      );
+
+      if (!active || currentController.signal.aborted) return;
+      const count = responses.reduce(
+        (total, result) => total + (result.status === "fulfilled" ? result.value : 0),
+        0
+      );
+      setLiveCount(count);
+    }
+
+    loadParticipants();
+    const intervalId = window.setInterval(loadParticipants, 60_000);
+    return () => {
+      active = false;
+      window.clearInterval(intervalId);
+      if (controller) controller.abort();
+    };
+  }, []);
+
   return (
-    <div>
-      <h2>{props.name}</h2>
-      <p>{props.count} students studying now</p>
-      {props.count>=30 ? <p>Room Full</p> : <button onClick = {props.onJoin}>Join Room</button>}
-    </div>
-  )
+    <main className="pg-home">
+      <section className="pg-home-hero" aria-labelledby="pg-home-title">
+        <span className="pg-home-eyebrow">100% Free · All exams</span>
+        <h1 id="pg-home-title">PadhakuGang</h1>
+        <p className="pg-home-tagline">Study. Connect. Grow.</p>
+        <p className="pg-home-hero-copy">
+          Study together live with students preparing for the same exam.
+        </p>
+        <p className="pg-home-hindi" lang="hi">पढ़ाई साथ में, सफ़र आसान।</p>
+        <Link className="pg-home-primary" to="/studyroom">Join a Study Room <span aria-hidden="true">→</span></Link>
+      </section>
+
+      <section className="pg-home-live" aria-live="polite" aria-label="Live room participation">
+        <span className="pg-home-live-icon" aria-hidden="true">🟢</span>
+        <p>
+          {liveCount > 0
+            ? <><strong>{liveCount}</strong> students studying right now</>
+            : "Rooms are open — be the first one in today!"}
+        </p>
+      </section>
+
+      <section className="pg-home-section" aria-labelledby="pg-home-how">
+        <div className="pg-home-section-heading">
+          <h2 id="pg-home-how">How it works</h2>
+          <p>Just come in and start studying. शुरू करें?</p>
+        </div>
+        <div className="pg-home-steps">
+          <article className="pg-home-card pg-home-step">
+            <span className="pg-home-step-number">1</span>
+            <h3>Pick your exam room</h3>
+            <p>Find the room for your class or exam.</p>
+          </article>
+          <article className="pg-home-card pg-home-step">
+            <span className="pg-home-step-number">2</span>
+            <h3>Say hi & study together</h3>
+            <p>Chat with fellow students and share notes.</p>
+          </article>
+          <article className="pg-home-card pg-home-step">
+            <span className="pg-home-step-number">3</span>
+            <h3>Ask mentors</h3>
+            <p>Ask a question, get a code like Q-XXXXXX, and check your answer later.</p>
+            <Link className="pg-home-text-link" to="/check">🔑 Check your code</Link>
+          </article>
+        </div>
+      </section>
+
+      <section className="pg-home-section" aria-labelledby="pg-home-rooms">
+        <div className="pg-home-section-heading">
+          <h2 id="pg-home-rooms">Find your room</h2>
+          <p>Your exam, your people.</p>
+        </div>
+        <div className="pg-home-worlds">
+          {WORLDS.map((world) => (
+            <article className="pg-home-card pg-home-world" key={world.id}>
+              <h3><span aria-hidden="true">{world.icon}</span> {world.title}</h3>
+              <ul>
+                {ROOMS.filter((room) => room.world === world.id).map((room) => (
+                  <li key={room.id}>{room.label}</li>
+                ))}
+              </ul>
+              {world.id === "SCHOOL" && (
+                <p className="pg-home-school-note">🛡️ School students only see school rooms — for safety.</p>
+              )}
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="pg-home-section" aria-labelledby="pg-home-features">
+        <div className="pg-home-section-heading">
+          <h2 id="pg-home-features">What you get</h2>
+          <p>Little things that make studying together easier.</p>
+        </div>
+        <div className="pg-home-features">
+          {FEATURES.map((feature) => (
+            <article className="pg-home-card pg-home-feature" key={feature.title}>
+              <span className="pg-home-feature-icon" aria-hidden="true">{feature.icon}</span>
+              <h3>{feature.title}</h3>
+              <p>{feature.description}</p>
+            </article>
+          ))}
+          <article className="pg-home-card pg-home-feature">
+            <span className="pg-home-feature-icon" aria-hidden="true">🕯️</span>
+            <h3>Tribute</h3>
+            <p>Will not forget our companions.</p>
+            <Link className="pg-home-text-link" to="/tribute">Visit Tribute</Link>
+          </article>
+          <article className="pg-home-card pg-home-feature">
+            <span className="pg-home-feature-icon" aria-hidden="true">🤝</span>
+            <h3>Study Partner <span className="pg-home-soon">Coming soon</span></h3>
+            <p>A space for finding someone to study with.</p>
+          </article>
+        </div>
+      </section>
+
+      <aside className="pg-home-safety" aria-label="Room safety">
+        <span aria-hidden="true">🛡️</span>
+        <p>Every room has a 🚩 report button and mentors. Please be kind and keep the space safe. <Link to="/terms">Read the Terms</Link>.</p>
+      </aside>
+    </main>
+  );
 }
 
-
-
-function Home()  {
- const [rooms, setRooms] = useState([
-  {name: "UPSC Room", count: 25},
-  {name: "NEET Room", count: 25},
-  {name: "JEE Room", count: 25},
-  {name: "CA Room", count: 25}
- ])
-
- const[nickname, setNickname] = useState("")
- const[isSubmitted, setIsSubmitted] = useState(false)
- const[exam, setExam] = useState("") 
- const[topic, setTopic] = useState("")
-
-
-function increaseCount(index)  {
-  const newRooms = [...rooms]
-  newRooms[index].count = newRooms[index].count + 1
-  setRooms(newRooms)
-}
-
-return (
-  <div>
-    <h1>PadhakuGang</h1>
-    <p>Total students: {rooms.reduce((sum,room) => sum + room.count, 0)}</p>
-    {rooms.map((room,index) => (
-      <StudyRoom
-        key = {room.name}
-        name ={room.name}
-        count = {room.count}
-        onJoin = {() => increaseCount(index)}
-        />      
-    ))}
-
-    <input type = "text"      
-    placeholder = "Enter your nickname"    
-    value = {nickname} 
-    onChange = {(e) => setNickname(e.target.value)} 
-    />
-
-    {isSubmitted && <p>Your nickname: {nickname}</p> }
-
-
-
-<input type = "text"
- placeholder = "Preparing for? (UPSC, NEET....)"
- value = {exam}
- onChange = {(e) => setExam(e.target.value)}
- />
- {isSubmitted && <p>Preparing for: {exam}</p>}
-
-  <input type = "text"
-  placeholder = "Today's topic?"
-  value = {topic}
-  onChange = {(e) => setTopic(e.target.value)}
-  />
-  {isSubmitted && <p>Today's topic: {topic}</p>}
-
-  <button onClick = {() => setIsSubmitted(true)}>Join</button>
-{isSubmitted ? <p>Welcome, {nickname} | {exam} |  {topic}</p> : null}
-
-
-  </div>
-  )
-}
-
-export default Home
-
+export default Home;

@@ -1,0 +1,149 @@
+/* PadhakuGang homepage — mobile-first, scoped styles */
+.pg-home {
+  --pg-purple: #8900ff;
+  --pg-blue: #1f7ae0;
+  --pg-ink: #20243a;
+  --pg-muted: #68728a;
+  --pg-border: #e7e9f0;
+  --pg-soft: #f7f0ff;
+  width: 100%;
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 16px 14px 40px;
+  color: var(--pg-ink);
+  font-family: inherit;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+}
+.pg-home *, .pg-home *::before, .pg-home *::after { box-sizing: border-box; }
+.pg-home a:focus-visible { outline: 3px solid var(--pg-blue); outline-offset: 3px; }
+.pg-home-hero {
+  padding: 33px 20px 36px;
+  border: 1px solid #e9def8;
+  border-radius: 22px;
+  background: linear-gradient(145deg, #faf6ff 0%, #f2f7ff 100%);
+  text-align: center;
+}
+.pg-home-eyebrow {
+  display: inline-block;
+  padding: 7px 13px;
+  border-radius: 999px;
+  background: #efe0ff;
+  color: #6e00ca;
+  font-size: 12px;
+  font-weight: 750;
+}
+.pg-home-hero h1 {
+  margin: 15px 0 5px;
+  color: var(--pg-purple);
+  font-size: clamp(32px, 9vw, 54px);
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+}
+.pg-home-tagline { margin: 0; font-size: clamp(18px, 5vw, 25px); font-weight: 750; }
+.pg-home-hero-copy { max-width: 560px; margin: 16px auto 0; font-size: 15px; line-height: 1.65; }
+.pg-home-hindi { margin: 10px 0 22px; color: #655a80; font-size: 14px; }
+.pg-home-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  max-width: 100%;
+  padding: 12px 22px;
+  border-radius: 12px;
+  background: var(--pg-purple);
+  color: #fff;
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 750;
+  box-shadow: 0 5px 16px rgba(137, 0, 255, 0.16);
+}
+.pg-home-primary:hover { background: #7500d9; }
+.pg-home-live {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 68px;
+  margin-top: 14px;
+  padding: 14px 16px;
+  border: 1px solid #e5e8f0;
+  border-radius: 14px;
+  background: #fff;
+  text-align: center;
+}
+.pg-home-live-icon { flex: none; font-size: 13px; }
+.pg-home-live p { margin: 0; font-size: 14px; line-height: 1.5; font-weight: 650; }
+.pg-home-live strong { color: var(--pg-purple); font-size: 19px; }
+.pg-home-section { margin-top: 38px; }
+.pg-home-section-heading { margin-bottom: 16px; }
+.pg-home-section-heading h2 { margin: 0 0 6px; font-size: 23px; line-height: 1.3; }
+.pg-home-section-heading p { margin: 0; color: var(--pg-muted); font-size: 14px; line-height: 1.5; }
+.pg-home-steps, .pg-home-worlds, .pg-home-features { display: grid; grid-template-columns: minmax(0, 1fr); gap: 13px; }
+.pg-home-card {
+  min-width: 0;
+  padding: 19px;
+  border: 1px solid var(--pg-border);
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 3px 14px rgba(32, 36, 58, 0.035);
+}
+.pg-home-card h3 { margin: 0 0 8px; font-size: 16px; line-height: 1.45; }
+.pg-home-card p { margin: 0; color: var(--pg-muted); font-size: 13px; line-height: 1.65; }
+.pg-home-step-number {
+  display: inline-grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  margin-bottom: 12px;
+  border-radius: 11px;
+  background: var(--pg-soft);
+  color: var(--pg-purple);
+  font-weight: 800;
+}
+.pg-home-text-link { display: inline-block; margin-top: 12px; color: #6d00ce; font-size: 13px; font-weight: 750; text-underline-offset: 3px; }
+.pg-home-world h3 { margin-bottom: 12px; color: #442c6d; }
+.pg-home-world ul { margin: 0; padding-left: 20px; }
+.pg-home-world li { padding: 5px 0; font-size: 13px; line-height: 1.55; }
+.pg-home-world .pg-home-school-note { margin-top: 14px; padding: 10px 11px; border-radius: 10px; background: #f1f6ff; color: #3c5a8d; font-size: 12px; }
+.pg-home-feature-icon { display: block; margin-bottom: 10px; font-size: 25px; }
+.pg-home-soon {
+  display: inline-block;
+  vertical-align: middle;
+  margin-left: 4px;
+  padding: 3px 7px;
+  border-radius: 999px;
+  background: #f0e4ff;
+  color: #7300c9;
+  font-size: 10px;
+  font-weight: 750;
+  white-space: nowrap;
+}
+.pg-home-safety {
+  display: flex;
+  gap: 11px;
+  align-items: flex-start;
+  margin-top: 34px;
+  padding: 17px;
+  border: 1px solid #e4eaf6;
+  border-radius: 14px;
+  background: #f6f9ff;
+}
+.pg-home-safety p { margin: 0; color: #48556e; font-size: 13px; line-height: 1.65; }
+.pg-home-safety a { color: #6d00ce; font-weight: 750; text-underline-offset: 3px; }
+@media (min-width: 650px) {
+  .pg-home { padding: 24px 24px 54px; }
+  .pg-home-hero { padding: 52px 28px; }
+  .pg-home-steps, .pg-home-worlds { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .pg-home-features { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pg-home-section { margin-top: 48px; }
+}
+@media (min-width: 940px) {
+  .pg-home-features { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 360px) {
+  .pg-home { padding-left: 12px; padding-right: 12px; }
+  .pg-home-hero { padding-left: 14px; padding-right: 14px; }
+  .pg-home-card { padding: 16px; }
+}

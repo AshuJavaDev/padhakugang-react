@@ -8,6 +8,9 @@ import TributeSection from './TributeSection.jsx'
 import CheckCode from './CheckCode.jsx'
 import AdminLogin from './AdminLogin.jsx'
 import AdminDashboard from './AdminDashboard.jsx'
+import InfoPage from './InfoPage.jsx'
+import Footer from './Footer.jsx'
+import HubRedirect from './HubRedirect.jsx'
 
  
 function App() {
@@ -30,7 +33,15 @@ function App() {
         <Route path = "/check" element = {<CheckCode />} />
         <Route path = "/admin/login" element = {<AdminLogin />} />
         <Route path = "/admin" element = {<AdminDashboard />} />
+        <Route path="/terms" element={<InfoPage pageKey="terms" />} />
+        <Route path="/privacy" element={<InfoPage pageKey="privacy" />} />
+        <Route path="/grievance" element={<InfoPage pageKey="grievance" />} />
+        <Route path="/faq" element={<InfoPage pageKey="faq" />} />
+        <Route path="/about" element={<InfoPage pageKey="about" />} />
+        <Route path="/panelists" element={<HubRedirect query="?p=samarth&officer=1" />} />
+        <Route path="/mock" element={<HubRedirect query="?p=samarth" />} />
       </Routes>
+      <Footer />
     </div>
     </UserContext.Provider>
   )
