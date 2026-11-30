@@ -10,6 +10,7 @@ import AdminLogin from './AdminLogin.jsx'
 import AdminDashboard from './AdminDashboard.jsx'
 import InfoPage from './InfoPage.jsx'
 import Footer from './Footer.jsx'
+import StudyPartner from './StudyPartner'
 import HubRedirect from './HubRedirect.jsx'
 
  
@@ -31,6 +32,7 @@ function App() {
         <Route path = "/studyroom" element = {<StudyRoom />} />
         <Route path = "/tribute" element = {<TributeSection />} />
         <Route path = "/check" element = {<CheckCode />} />
+        <Route path="/study-partner" element={<StudyPartner />} />
         <Route path = "/admin/login" element = {<AdminLogin />} />
         <Route path = "/admin" element = {<AdminDashboard />} />
         <Route path="/terms" element={<InfoPage pageKey="terms" />} />

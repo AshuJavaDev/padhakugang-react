@@ -1,6 +1,5 @@
-
 import { useState, useEffect } from "react";
-import { useSearchParams } from "react-router-dom";
+import { useSearchParams, useNavigate } from "react-router-dom";
 import { readSavedCodes, saveCode } from "./savedCodes";
 import { API_URL } from "./config";   // deploy: backend address in one place
 
@@ -21,10 +20,9 @@ function formatDate(value) {
     });
 }
 
-
-
 function CheckCode() {
     const [searchParams] = useSearchParams();
+    const navigate = useNavigate();
     const [code, setCode] = useState(searchParams.get("code") || "");
     const [result, setResult] = useState(null);
     const [message, setMessage] = useState("");
@@ -38,6 +36,12 @@ function CheckCode() {
     async function checkCode(input) {
         const clean = (input || "").trim().toUpperCase();
         if (!clean) return;
+
+        // Study Partner codes use their own request status page.
+        if (clean.startsWith("SP-")) {
+            navigate(`/study-partner?code=${encodeURIComponent(clean)}`);
+            return;
+        }
 
         setCode(clean);
         setLoading(true);
@@ -137,7 +141,7 @@ function CheckCode() {
                     </p>
 
                     {result.status === "ANSWERED" ? (
-                                             <>
+                        <>
                             <p style={{ margin: "12px 0 0" }}>
                                 <strong>
                                     🎓 {(result.answers?.length || 1) > 1

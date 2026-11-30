@@ -1,0 +1,15 @@
+export const SUBJECTS_BY_ROOM = {
+  "school-study": ["Maths", "English", "Hindi", "Science", "Social Science", "Computer", "Sanskrit", "General Knowledge"],
+  "class-10-boards": ["Maths", "Science", "English", "Hindi", "History", "Geography", "Civics", "Economics", "Sanskrit", "Information Technology"],
+  "neet-ug": ["Physics", "Physical Chemistry", "Organic Chemistry", "Inorganic Chemistry", "Botany", "Zoology", "Human Physiology", "Genetics", "Ecology", "Biotechnology"],
+  "iit-jee": ["Mechanics", "Electrodynamics", "Optics", "Modern Physics", "Physical Chemistry", "Organic Chemistry", "Inorganic Chemistry", "Algebra", "Calculus", "Coordinate Geometry", "Trigonometry"],
+  "class-12-boards": ["Physics", "Chemistry", "Mathematics", "Biology", "English", "Hindi", "Accountancy", "Business Studies", "Economics", "Computer Science", "History", "Political Science"],
+  "ca-foundation": ["Accounting", "Business Laws", "Quantitative Aptitude", "Business Economics", "Business Mathematics", "Logical Reasoning", "Statistics", "Contract Law"],
+  "neet-pg": ["Anatomy", "Physiology", "Biochemistry", "Pathology", "Pharmacology", "Microbiology", "Forensic Medicine", "Community Medicine", "Medicine", "Surgery", "Obstetrics & Gynaecology", "Pediatrics", "ENT", "Ophthalmology"],
+  "upsc-pcs": ["Polity", "History", "Geography", "Economy", "Environment", "Science & Tech", "Ethics", "Current Affairs", "CSAT", "International Relations", "Society", "Essay"],
+  "ssc": ["Quantitative Aptitude", "Reasoning", "English", "General Awareness", "History", "Polity", "Geography", "Economy", "Science", "Current Affairs"],
+  "banking": ["Quantitative Aptitude", "Reasoning", "English", "Banking Awareness", "Financial Awareness", "Current Affairs", "Computer Aptitude", "Data Interpretation", "General Awareness"],
+  "railway-rrb": ["Mathematics", "General Intelligence", "Reasoning", "General Science", "Current Affairs", "History", "Geography", "Polity", "Economy", "Computer Basics", "Technical Aptitude"],
+  "state-govt": ["State GK", "History", "Geography", "Polity", "Economy", "General Science", "Current Affairs", "Mathematics", "Reasoning", "Hindi", "English", "Computer Awareness"],
+  "ca-inter-final": ["Advanced Accounting", "Corporate Laws", "Taxation", "Cost Accounting", "Auditing", "Financial Management", "Strategic Management", "Financial Reporting", "Direct Tax", "Indirect Tax", "Risk Management", "Ethics"],
+};
