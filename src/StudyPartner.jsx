@@ -822,7 +822,7 @@ function ChoseYouCard({ person, status, busy, code, mutate, openReport }) {
       )}
 
       {person.state === "CONTACT_SHOWN" && (
-        <Contact item={person} onReport={() => openReport(person)} />
+        <Contact item={person} />
       )}
 
       {person.state === "YOU_DECLINED" && <p>You chose not now.</p>}
@@ -853,7 +853,7 @@ function MyPickCard({ person, openReport }) {
       )}
 
       {person.state === "CONTACT_SHOWN" && (
-        <Contact item={person} onReport={() => openReport(person)} />
+        <Contact item={person} />
       )}
 
       {person.state === "DECLINED" && <p>This request was declined.</p>}
