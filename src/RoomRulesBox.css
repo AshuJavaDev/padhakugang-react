@@ -3,7 +3,7 @@
 .pg-rules {
   width: 100%; min-width: 0; margin: 0 0 14px; padding: 16px;
   border: 1px solid #e7e9f0; border-radius: 14px; background: #fff;
-  color: #20243a; font-family: inherit; overflow-wrap: anywhere;
+  color: #20243a; font-family: inherit; overflow-wrap: anywhere; text-align: left;
   box-shadow: 0 2px 9px rgba(29, 36, 73, .035);
 }
 .pg-rules__header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }

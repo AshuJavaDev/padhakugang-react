@@ -7,6 +7,10 @@ import { ROOMS, STAGES, roomLabel, canJoin, roomsForStage, openToText, titledNam
 import { useDm, DmPanel } from "./DmPanel";   // #3 DM
 import { API_URL } from "./config";   // deploy: backend address in one place
 import RoomFiles from "./RoomFiles.jsx";   // Files tab
+import RoomWelcome from "./RoomWelcome.jsx";   // card 24
+import RoomRulesBox, { hasAcceptedRules } from "./RoomRulesBox.jsx";   // card 24
+import { RoomNotice, ConnectionBar } from "./RoomStatus.jsx";
+import { useToast } from "./toast.jsx";
 
 
 
@@ -111,7 +115,10 @@ function readSavedProfile() {
 
 
 function StudyRoom() {
+    const toast = useToast();
     const [joined, setJoined] = useState(false);
+    const [roomNotice, setRoomNotice] = useState(null);   // { type: "MUTE_NOTICE" | "KICK", text }
+    const [rulesAccepted, setRulesAccepted] = useState(hasAcceptedRules);
 
     // #2b: start with the saved details (if any), but always with an empty mood
     const [joinData, setJoinData] = useState(() => ({
@@ -164,6 +171,8 @@ function StudyRoom() {
             localStorage.removeItem(SAVED_PROFILE_KEY);
             localStorage.removeItem(DEVICE_KEY);   // MUST #4: next person on this computer = a new device code
             localStorage.removeItem(UPLOAD_RULES_KEY);   // next person confirms the upload rules themselves
+            localStorage.removeItem("pg_room_rules_v1");   // …and reads the room rules themselves (RoomRulesBox)
+            setRulesAccepted(false);
         } catch (e) {
             // ignore
         }
@@ -302,9 +311,10 @@ function StudyRoom() {
                 stompClient.subscribe("/user/queue/notice", (message) => {
                     const notice = JSON.parse(message.body);
                     if (notice.type === "MUTE_NOTICE") {
-                        alert(notice.content);
+                        setRoomNotice({ type: "MUTE_NOTICE", text: notice.content || "You are muted for 20 minutes." });
                     } else if (notice.type === "KICK") {
-                        alert(notice.content || "You have been removed from this room by a mentor.");   // wording comes from the server
+                        // wording comes from the server
+                        setRoomNotice({ type: "KICK", text: notice.content || "You have been removed from this room by a mentor." });
                         setMessages([]);
                         setParticipants([]);
                         setJoined(false);
@@ -397,9 +407,12 @@ function StudyRoom() {
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({ messageId, reporterName: joinData.name, reason: reportReason }),
             });
-            alert(await res.text());   // backend sends a plain-text answer, e.g. "Reported. Mentors will review it."
+            const answer = await res.text();   // backend sends a plain-text answer, e.g. "Reported. Mentors will review it."
+            if (res.ok) toast.success(answer || "Reported. Mentors will review it.");
+            else toast.error(answer || "Could not send the report. Please try again.");
         } catch (err) {
-            alert("Could not send the report. Please try again.");
+            console.error("Report error:", err);
+            toast.error("Could not send the report. Please try again.");
         }
         setReportFor(null);
         setReportReason("SPAM");
@@ -437,7 +450,7 @@ function StudyRoom() {
     }
 
     function handleSend() {
-        if (!messageInput.trim()) return;
+        if (!messageInput.trim() || !connected) return;   // offline → keep the text in the box
 
         const chatMessage = {
             type: "CHAT",
@@ -480,7 +493,7 @@ function StudyRoom() {
 
         // Check here first, so the student gets a clear message instead of a failed request
         if (!["image/png", "image/jpeg", "application/pdf"].includes(file.type)) {
-            alert("Only images (PNG, JPG) and PDFs can be shared.");
+            toast.error("Only images (PNG, JPG) and PDFs can be shared.");
             return;
         }
 
@@ -495,7 +508,7 @@ function StudyRoom() {
         const limitMb = isPdf ? 20 : 5;
         if (file.size > limitMb * 1024 * 1024) {
             const sizeMb = (file.size / (1024 * 1024)).toFixed(1);
-            alert(
+            toast.error(
                 `This file is ${sizeMb} MB (limit ${limitMb} MB).\n\n` +
                 (isPdf
                     ? "Tip: compress it free at ilovepdf.com (Compress PDF), or share a link instead."
@@ -521,7 +534,7 @@ function StudyRoom() {
 
             if (!res.ok) {
                 const errorData = await res.json();
-                alert(errorData.error || "Upload failed");
+                toast.error(errorData.error || "Upload failed. Please try again.");
                 setUploading(false);
                 return;
             }
@@ -536,17 +549,23 @@ function StudyRoom() {
                 fileUrl: data.downloadUrl,
             };
 
+            if (!stompClientRef.current?.connected) {
+                // the file itself is saved; only the chat line could not be sent
+                toast.info("Your file is saved in the Files tab. The connection dropped, so it was not announced in chat.");
+                setUploading(false);
+                return;
+            }
+
             stompClientRef.current.publish({
                 destination: `/app/chat/${joinData.room}`,
                 body: JSON.stringify(fileMessage),
             });
         } catch (err) {
             console.error("Upload error:", err);
-            alert("Upload failed. Please try again.");
+            toast.error("Upload failed. Please try again.");
         }
 
         setUploading(false);
-        e.target.value = "";
     }
 
     async function handleAskMentor() {
@@ -570,7 +589,7 @@ function StudyRoom() {
 
             if (!res.ok) {
                 const errorText = await res.text();   // backend sends plain text on errors
-                alert(errorText || "Could not send your question.");
+                toast.error(errorText || "Could not send your question.");
                 setAskingMentor(false);
                 return;
             }
@@ -583,7 +602,7 @@ function StudyRoom() {
             setQuestionPrivate(false);
         } catch (err) {
             console.error("Ask mentor error:", err);
-            alert("Could not send your question. Please try again.");
+            toast.error("Could not send your question. Please try again.");
         }
 
         setAskingMentor(false);
@@ -684,7 +703,8 @@ function StudyRoom() {
             setCopied(true);
             setTimeout(() => setCopied(false), 2000);
         } catch (err) {
-            alert("Could not copy. Please note your code: " + myQuestion.statusCode);
+            console.error("Copy failed:", err);
+            toast.error("Could not copy. Please note your code: " + myQuestion.statusCode);
         }
     }
 
@@ -708,6 +728,7 @@ function StudyRoom() {
         const hasSavedProfile = readSavedProfile() !== null;   // #2b
         return (
             <div style={{ maxWidth: 420, margin: "0 auto" }}>
+                {roomNotice && <RoomNotice notice={roomNotice} onClose={() => setRoomNotice(null)} />}
                 <h2>Join a Study Room</h2>
 
                 <input
@@ -934,10 +955,11 @@ function StudyRoom() {
 
 
     return (
-        <div style={{ display: "flex", maxWidth: 700, margin: "0 auto", gap: 20 }}>
+        <div style={{ display: "flex", flexWrap: "wrap", maxWidth: 700, margin: "0 auto", padding: "0 12px", gap: 20 }}>
+            {roomNotice && <RoomNotice notice={roomNotice} onClose={() => setRoomNotice(null)} />}
 
             {/* LEFT: tabs */}
-            <div style={{ flex: 2 }}>
+            <div style={{ flex: "2 1 300px", minWidth: 0 }}>
                 <h2>
                     Welcome, {titledName(joinData.room, joinData.name)}!
                     {currentMood && (
@@ -976,10 +998,11 @@ function StudyRoom() {
                 <p style={{ fontSize: 12, color: "#666" }}>
                     Room: {roomLabel(joinData.room)}
                     {" · "}
-                    <span style={{ color: connected ? "#2ecc71" : "#e74c3c", fontWeight: "bold" }}>
-                        {connected ? "● Connected" : "● Reconnecting..."}
+                    <span style={{ color: connected ? "#1b7a43" : "#b3261e", fontWeight: "bold" }}>
+                        {connected ? "● Connected" : "● Not connected"}
                     </span>
                 </p>
+                <ConnectionBar connected={connected} />
 
 
                 {import.meta.env.DEV && (
@@ -1051,6 +1074,10 @@ function StudyRoom() {
                 {/* TAB 1: chat */}
                 {activeTab === "chat" && (
                     <div>
+                        {/* card 24: rules once per device, then the room's welcome (one box at a time) */}
+                        {rulesAccepted
+                            ? <RoomWelcome key={joinData.room} roomId={joinData.room} />
+                            : <RoomRulesBox onAccept={() => setRulesAccepted(true)} />}
                         <div>
                             {messages.map((msg, index) => {
                                 if (msg.type === "MENTOR_CHAT") {
@@ -1119,7 +1146,8 @@ function StudyRoom() {
                         />
                         <button
                             onClick={handleAttachClick}
-                            disabled={uploading}
+                            disabled={uploading || !connected}
+                            aria-label="Attach image or PDF"
                             style={{ marginRight: 6 }}
                             title="Attach image or PDF"
                         >
@@ -1130,8 +1158,12 @@ function StudyRoom() {
                             placeholder="Type a message"
                             value={messageInput}
                             onChange={(e) => setMessageInput(e.target.value)}
+                            onKeyDown={(e) => {
+                                // Enter sends; while a Hindi keyboard is still composing a word, Enter only picks the word
+                                if (e.key === "Enter" && !e.nativeEvent.isComposing) handleSend();
+                            }}
                         />
-                        <button onClick={handleSend}>Send</button>
+                        <button onClick={handleSend} disabled={!connected}>Send</button>
                         {uploading && <p style={{ fontSize: 12, color: "#888" }}>Uploading...</p>}
                     </div>
                 )}
@@ -1256,7 +1288,7 @@ function StudyRoom() {
             </div>
 
             {/* RIGHT: Who's in this room */}
-            <div style={{ flex: 1, borderLeft: "1px solid #ddd", paddingLeft: 16 }}>
+            <div style={{ flex: "1 1 180px", minWidth: 0, borderLeft: "1px solid #ddd", paddingLeft: 16 }}>
                 <h4>Who's here ({participants.length})</h4>
                 {participants.map((p, index) => {
                     const pMood = MOODS.find((m) => m.id === p.mood);

@@ -403,7 +403,7 @@ function AdminDashboard() {
                 setLoadError("");
                 setOpenAdd(null);
               }}
-              style={{ padding: 6, borderRadius: 6 }}
+              style={{ padding: 6, borderRadius: 6, maxWidth: "100%" }}
             >
               {myRooms.map((id) => (
                 <option key={id} value={id}>
