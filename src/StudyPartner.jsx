@@ -73,6 +73,7 @@ const initial = {
   gender: "",
   genderPref: "ANY",
   timeSlots: [],
+  timeFlexible: false,
   level: "",
   subjectsNow: [],
   weakSubjects: [],
@@ -243,8 +244,8 @@ function validate(data) {
     err.stage = "Choose a stage for this room.";
   }
 
-  if (!data.timeSlots.length) {
-    err.timeSlots = "Choose at least one free time slot.";
+  if (!data.timeSlots.length && !data.timeFlexible) {
+    err.timeSlots = "Choose at least one time, or tick that you are flexible.";
   }
 
   if (!data.subjectsNow.length) {
@@ -488,6 +489,17 @@ function PartnerForm({
             selected={form.timeSlots}
             onToggle={(id) => toggle("timeSlots", id)}
           />
+          <label className="sp-check">
+            <input
+              type="checkbox"
+              checked={form.timeFlexible}
+              onChange={(e) => {
+                setFormField("timeFlexible", e.target.checked);
+                setErrors((old) => ({ ...old, timeSlots: "" }));
+              }}
+            />
+            I'm flexible. I can adjust my time for the right partner.
+          </label>
           <ErrorText message={errors.timeSlots} />
         </fieldset>
 
@@ -743,6 +755,9 @@ function ShortlistCard({
             {SLOTS[slot] || slot}
           </span>
         ))}
+        {person.timeFlexible && (
+          <span className="sp-static-chip">Flexible on time</span>
+        )}
       </div>
 
       <p>
