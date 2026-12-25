@@ -4,6 +4,7 @@ import { ROOMS, STAGES } from "./rooms";
 import { saveCode } from "./savedCodes";
 import { SUBJECTS_BY_ROOM } from "./spSubjects";
 import * as api from "./spApi";
+import { useToast } from "./toast";
 import "./StudyPartner.css";
 
 const SLOTS = {
@@ -28,6 +29,12 @@ const STYLE = {
   DISCUSSION: "Discuss together",
   ACCOUNTABILITY: "Stay accountable",
   FLEXIBLE: "Mix of both",
+};
+
+const LEVEL = {
+  BEGINNER: "Beginner",
+  INTERMEDIATE: "Intermediate",
+  ADVANCED: "Advanced",
 };
 
 const TEMPER = {
@@ -745,7 +752,7 @@ function ShortlistCard({
       </p>
 
       <p>
-        <strong>Level:</strong> {person.level} · <strong>Routine:</strong>{" "}
+        <strong>Level:</strong> {LEVEL[person.level] || person.level} · <strong>Routine:</strong>{" "}
         {person.routine}
       </p>
 
@@ -881,6 +888,16 @@ function StatusView({
   mutate,
   onLeave,
 }) {
+  // Someone whose contact is already shared is shown below with the contact, so not again in the shortlist
+  const connectedIds = new Set(
+    [...(status?.selectedMe || []), ...(status?.mySelections || [])]
+      .filter((person) => person.state === "CONTACT_SHOWN")
+      .map((person) => person.candidateId),
+  );
+  const shortlist = (status?.shortlist || []).filter(
+    (person) => !connectedIds.has(person.candidateId),
+  );
+
   return (
     <>
       <section className="sp-card">
@@ -926,11 +943,15 @@ function StatusView({
               </p>
             )}
 
-            {!status.shortlist?.length && (
-              <p>No partner found yet — check back soon.</p>
+            {!shortlist.length && (
+              <p>
+                {connectedIds.size
+                  ? "No new matches right now. Your partners are below."
+                  : "No partner found yet — check back soon."}
+              </p>
             )}
 
-            {status.shortlist?.map((person) => (
+            {shortlist.map((person) => (
               <ShortlistCard
                 key={person.candidateId}
                 person={person}
@@ -1124,6 +1145,7 @@ function ReportDialog({
 export default function StudyPartner() {
   const [params] = useSearchParams();
   const navigate = useNavigate();
+  const toast = useToast();
   const urlCode = cleanCode(params.get("code") || "");
 
   const [view, setView] = useState("intro");
@@ -1281,7 +1303,8 @@ export default function StudyPartner() {
       );
       setReport(null);
       setReportNote("");
-      setMessage("Report sent. Thank you.");
+      await load(code);   // the server hides a reported pair from both students → show that at once
+      toast.success("Report sent. You two will not be shown to each other again.");
     } catch (err) {
       setMessage(err.message);
     } finally {

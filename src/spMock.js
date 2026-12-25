@@ -28,7 +28,7 @@ export async function createRequest(body) {
   });
   return { code };
 }
-export async function getRequest(code) { await wait(); const { reports, ...publicData } = record(code); return clone(publicData); }
+export async function getRequest(code) { await wait(); const publicData = clone(record(code)); delete publicData.reports; return publicData; }
 export async function selectPartner(code, candidateId) {
   await wait(); const r = record(code);
   if (r.status !== "ACTIVE" || r.selectionsLeft <= 0) fail("You've used all your picks for this request.");
@@ -63,5 +63,7 @@ export async function reportPartner(code, candidateId, reason, note) {
   if (![...r.shortlist, ...r.selectedMe, ...r.mySelections].some((c) => c.candidateId === candidateId)) fail("Partner not found.");
   if (!["SPAM", "ABUSE", "FAKE", "UNSAFE", "OTHER"].includes(reason)) fail("Choose a reason.");
   if ((note || "").length > 300) fail("Note is too long.");
-  r.reports.push({ candidateId, reason, note }); return {};
+  r.reports.push({ candidateId, reason, note });
+  for (const key of ["shortlist", "selectedMe", "mySelections"]) r[key] = r[key].filter((c) => c.candidateId !== candidateId);
+  return {};
 }
