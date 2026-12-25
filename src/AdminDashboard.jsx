@@ -7,6 +7,7 @@ import SockJS from "sockjs-client";
 import { API_URL } from "./config";   // deploy: backend address in one place
 import RoomFiles from "./RoomFiles.jsx";
 import MentorSwitches from "./MentorSwitches.jsx";
+import { useToast } from "./toast.jsx";
 
 
 const NAVY = "#0B1F3A";
@@ -105,7 +106,8 @@ function AdminDashboard() {
   const [answered, setAnswered] = useState([]);
   const [drafts, setDrafts] = useState({}); // question id → text being typed
   const [openAdd, setOpenAdd] = useState(null); // which question's "Add your answer" box is open
-  const [notice, setNotice] = useState("");
+  const toast = useToast();   // result of each action, shown near the bottom of the screen
+  const [loadError, setLoadError] = useState("");   // stays on the page until the next refresh works
   const [expired, setExpired] = useState(false);
     // E3: Room chat tab
   const [chatMessages, setChatMessages] = useState([]); // CHAT + FILE messages
@@ -130,8 +132,12 @@ function AdminDashboard() {
       setExpired(true);
       return;
     }
-    if (p.ok) setPending(p.data);
-    else setNotice("⚠️ " + p.data);
+    if (p.ok) {
+      setPending(p.data);
+      setLoadError("");
+    } else {
+      setLoadError(String(p.data));   // not a toast: this repeats every 30 s while the server is unreachable
+    }
 
     const a = await adminFetch(`/admin/rooms/${room}/answered`);
     if (a.expired) {
@@ -241,10 +247,11 @@ function AdminDashboard() {
       setExpired(true);
       return;
     }
-    setNotice(r.ok ? "✅ " + r.data : "⚠️ " + r.data);  // e.g. "Rahul has been muted."
+    if (r.ok) toast.success(r.data);   // e.g. "Rahul has been muted."
+    else toast.error(r.data);
 
-    // unmute sends no live message, so ask the server for the fresh list ourselves
-    if (action === "unmute") loadMuted();                                          
+    // mute notices are private to the student now, so the dashboard asks for the fresh list itself
+    if (r.ok) loadMuted();                                          
   }
 
 
@@ -258,7 +265,8 @@ function AdminDashboard() {
       setExpired(true);
       return;
     }
-    setNotice(r.ok ? "✅ " + r.data : "⚠️ " + r.data);
+    if (r.ok) toast.success(r.data);
+    else toast.error(r.data);
     loadLists();
   }
 
@@ -277,7 +285,7 @@ function AdminDashboard() {
       return;
     }
     if (r.ok) setReplyText("");          // the message comes back through the live channel
-    else setNotice("⚠️ " + r.data);
+    else toast.error(r.data);
   }
 
   async function sendAnswer(questionId) {
@@ -293,11 +301,11 @@ function AdminDashboard() {
       return;
     }
     if (res.ok) {
-      setNotice("✅ Answer sent.");
+      toast.success("Answer sent.");
       setDrafts((d) => ({ ...d, [questionId]: "" }));
       setOpenAdd(null);
     } else {
-      setNotice("⚠️ " + res.data); // e.g. "You have already answered this question."
+      toast.error(res.data); // e.g. "You have already answered this question."
     }
     loadLists();
   }
@@ -392,7 +400,7 @@ function AdminDashboard() {
               value={room}
               onChange={(e) => {
                 setRoom(e.target.value);
-                setNotice("");
+                setLoadError("");
                 setOpenAdd(null);
               }}
               style={{ padding: 6, borderRadius: 6 }}
@@ -407,18 +415,20 @@ function AdminDashboard() {
         )}
       </div>
 
-      {notice && (
+      {loadError && (
         <div
+          role="alert"
           style={{
-            background: "#eef6ff",
-            border: `1px solid ${BLUE}`,
+            background: "#fff4e5",
+            color: "#7a4d00",
+            border: "1px solid #f0c36d",
             borderRadius: 8,
             padding: "8px 12px",
             marginBottom: 12,
             textAlign: "left",
           }}
         >
-          {notice}
+          ⚠️ {loadError}
         </div>
       )}
 
