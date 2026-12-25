@@ -164,6 +164,8 @@ function FileCard({ file, roomId, apiUrl, isMentor, canPin, canDelete, studentNa
     setReportError("");
     setReportStatus("");
   }
+  // names are unique inside a room, so this is the student's own upload → nothing to report
+  const isOwnFile = Boolean(studentName) && file.uploaderName === studentName;
   const hasPages = isPdf(file) && file.pageCount !== null && file.pageCount !== undefined;
   return (
     <article className="rf-card">
@@ -183,7 +185,7 @@ function FileCard({ file, roomId, apiUrl, isMentor, canPin, canDelete, studentNa
         </div>
       </div>
       <div className="rf-card-actions">
-        {!isMentor && <button type="button" className="rf-action-button rf-report-button" onClick={toggleReport} disabled={Boolean(busyAction)} aria-expanded={showReport}>🚩 Report</button>}
+        {!isMentor && !isOwnFile && <button type="button" className="rf-action-button rf-report-button" onClick={toggleReport} disabled={Boolean(busyAction)} aria-expanded={showReport}>🚩 Report</button>}
         {canPin && <button type="button" className="rf-action-button rf-pin-button" onClick={handlePin} disabled={Boolean(busyAction)}>{busyAction === "pin" ? "Saving..." : file.pinned ? "⭐ Unpin" : "⭐ Pin"}</button>}
         {canDelete && <button type="button" className="rf-action-button rf-delete-button" onClick={handleDelete} disabled={Boolean(busyAction)}>{busyAction === "delete" ? "Deleting..." : "🗑 Delete"}</button>}
       </div>
