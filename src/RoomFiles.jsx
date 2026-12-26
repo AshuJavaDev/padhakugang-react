@@ -89,7 +89,7 @@ function FileThumbnail({ file, apiUrl }) {
     </div>
   );
 }
-function FileCard({ file, roomId, apiUrl, isMentor, canPin, canDelete, studentName, token, onPinChange, onDelete }) {
+function FileCard({ file, roomId, apiUrl, isMentor, canPin, canDelete, studentName, token, roomPass, onPinChange, onDelete }) {
   const [showReport, setShowReport] = useState(false);
   const [reportReason, setReportReason] = useState("");
   const [reportStatus, setReportStatus] = useState("");
@@ -147,7 +147,7 @@ function FileCard({ file, roomId, apiUrl, isMentor, canPin, canDelete, studentNa
     setReportStatus("");
     try {
       const response = await fetch(buildApiUrl(apiUrl, `/api/rooms/${encodeURIComponent(roomId)}/files/${file.id}/report`), {
-        method: "POST", headers: getHeaders(token, true),
+        method: "POST", headers: { ...getHeaders(token, true), ...(roomPass && { "X-Room-Pass": roomPass }) },
         body: JSON.stringify({ reason: reportReason, reporterName: studentName }),
       });
       if (!response.ok) throw new Error(await errorText(response, "Could not submit your report."));
@@ -206,7 +206,7 @@ function FileCard({ file, roomId, apiUrl, isMentor, canPin, canDelete, studentNa
     </article>
   );
 }
-export default function RoomFiles({ roomId, apiUrl, token, isMentor, canPin = false, canDelete = false, studentName }) {
+export default function RoomFiles({ roomId, apiUrl, token, roomPass, isMentor, canPin = false, canDelete = false, studentName }) {
   const [files, setFiles] = useState([]);
   const [search, setSearch] = useState("");
   const [debouncedSearch, setDebouncedSearch] = useState("");
@@ -226,7 +226,7 @@ export default function RoomFiles({ roomId, apiUrl, token, isMentor, canPin = fa
         const params = new URLSearchParams();
         params.set("q", debouncedSearch);
         const url = buildApiUrl(apiUrl, `/api/rooms/${encodeURIComponent(roomId)}/files?${params}`);
-        const response = await fetch(url, { method: "GET", headers: getHeaders(token), signal: controller.signal });
+        const response = await fetch(url, { method: "GET", headers: { ...getHeaders(token), ...(roomPass && { "X-Room-Pass": roomPass }) }, signal: controller.signal });
         if (!response.ok) throw new Error("Could not load room files.");
         const result = await response.json();
         if (!Array.isArray(result)) throw new Error("Invalid file list received.");
@@ -248,7 +248,7 @@ export default function RoomFiles({ roomId, apiUrl, token, isMentor, canPin = fa
     }
     loadFiles();
     return () => controller.abort();
-  }, [roomId, apiUrl, token, debouncedSearch, retryKey]);
+  }, [roomId, apiUrl, token, roomPass, debouncedSearch, retryKey]);
   function handlePinChange(fileId, pinned) {
     setFiles((previousFiles) => previousFiles.map((file) => file.id === fileId ? { ...file, pinned } : file));
   }
@@ -257,7 +257,7 @@ export default function RoomFiles({ roomId, apiUrl, token, isMentor, canPin = fa
   const pinnedFiles = files.filter((file) => file.pinned);
   const regularFiles = files.filter((file) => !file.pinned);
   function renderCards(items) {
-    return <div className="rf-grid">{items.map((file) => <FileCard key={file.id} file={file} roomId={roomId} apiUrl={apiUrl} token={token} isMentor={isMentor} canPin={canPin} canDelete={canDelete} studentName={studentName} onPinChange={handlePinChange} onDelete={handleDelete} />)}</div>;
+    return <div className="rf-grid">{items.map((file) => <FileCard key={file.id} file={file} roomId={roomId} apiUrl={apiUrl} token={token} roomPass={roomPass} isMentor={isMentor} canPin={canPin} canDelete={canDelete} studentName={studentName} onPinChange={handlePinChange} onDelete={handleDelete} />)}</div>;
   }
   return (
     <section className="room-files">

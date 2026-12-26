@@ -29,6 +29,17 @@ function Home() {
       const currentController = new AbortController();
       controller = currentController;
 
+      try {
+        const res = await fetch(`${API_URL}/api/rooms/live-count`, { signal: currentController.signal });
+        if (res.ok) {
+          const { count } = await res.json();
+          if (active) setLiveCount(Number(count) || 0);
+          return;
+        }
+      } catch {
+        // fall through to the old way (backend without live-count)
+      }
+
       const responses = await Promise.allSettled(
         ROOMS.map(async (room) => {
           const response = await fetch(

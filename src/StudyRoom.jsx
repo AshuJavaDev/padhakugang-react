@@ -146,6 +146,8 @@ function StudyRoom() {
     const [connected, setConnected] = useState(false);
     const [reportFor, setReportFor] = useState(null);
     const [reportReason, setReportReason] = useState("SPAM");
+    const roomPassRef = useRef(null);
+    const [roomPass, setRoomPass] = useState(null);
     const stompClientRef = useRef(null);
     const myNameRef = useRef("");                       // MUST #4: the name the SERVER gave me (may be "Rahul 27")
     const [nameNotice, setNameNotice] = useState("");   // "Rahul is already in this room, so you joined as Rahul 27"
@@ -239,9 +241,14 @@ function StudyRoom() {
         setJoined(true);
     }
 
+    // the room pass arrives after JOIN and must go with every request about this room
+    function passHeaders() {
+        return roomPassRef.current ? { "X-Room-Pass": roomPassRef.current } : {};
+    }
+
     function loadAnswers(page) {
-        fetch(`${API_URL}/api/rooms/${joinData.room}/answers?page=${page}`)
-            .then((res) => res.json())
+        fetch(`${API_URL}/api/rooms/${joinData.room}/answers?page=${page}`, { headers: passHeaders() })
+            .then((res) => (res.ok ? res.json() : Promise.reject(new Error("answers " + res.status))))
             .then((data) => {
                 // page 0 = fresh list, later pages = add below the old ones
                 setMentorAnswers((prev) => (page === 0 ? data : [...prev, ...data]));
@@ -265,8 +272,8 @@ function StudyRoom() {
         joinedDuringFetch.current.clear();
         leftDuringFetch.current.clear();
 
-        fetch(`${API_URL}/api/rooms/${joinData.room}/participants`)
-            .then((res) => res.json())
+        fetch(`${API_URL}/api/rooms/${joinData.room}/participants`, { headers: passHeaders() })
+            .then((res) => (res.ok ? res.json() : Promise.reject(new Error("participants " + res.status))))
             .then((data) => {
                 // snapshot from the server, then replay what happened while it was travelling
                 let list = data.filter((p) => !leftDuringFetch.current.has(p.studentName));
@@ -279,8 +286,8 @@ function StudyRoom() {
                 console.error("Failed to fetch participants:", err);
             });
 
-        fetch(`${API_URL}/api/rooms/${joinData.room}/messages`)
-            .then((res) => res.json())
+        fetch(`${API_URL}/api/rooms/${joinData.room}/messages`, { headers: passHeaders() })
+            .then((res) => (res.ok ? res.json() : Promise.reject(new Error("messages " + res.status))))
             .then((data) => {
                 setMessages(data.filter((m) => m.type === "CHAT" || m.type === "FILE" || m.type === "MENTOR_CHAT"));
             })
@@ -294,12 +301,14 @@ function StudyRoom() {
     useEffect(() => {
         if (!joined) return;
 
+        let passTimer = null;
         const stompClient = new Client({
             webSocketFactory: () => new SockJS(`${API_URL}/ws`),
             reconnectDelay: 5000,
             onWebSocketClose: () => setConnected(false),
             onConnect: () => {
                 setConnected(true);
+                roomPassRef.current = null;   // a new connection gets a new pass
                 dmRef.current.reset();   // #3: new connection = new server session → old DMs are gone
 
                 // #3: my private letterbox — only this connection receives what lands here
@@ -310,7 +319,12 @@ function StudyRoom() {
                 // MUST #4: mute / kick / join-denied now arrive ONLY here (private), no longer on the room topic
                 stompClient.subscribe("/user/queue/notice", (message) => {
                     const notice = JSON.parse(message.body);
-                    if (notice.type === "MUTE_NOTICE") {
+                    if (notice.type === "ROOM_PASS") {
+                        clearTimeout(passTimer);
+                        roomPassRef.current = notice.content;
+                        setRoomPass(notice.content);
+                        loadRoomData();   // runs on first connect AND on every reconnect
+                    } else if (notice.type === "MUTE_NOTICE") {
                         setRoomNotice({ type: "MUTE_NOTICE", text: notice.content || "You are muted for 20 minutes." });
                     } else if (notice.type === "KICK") {
                         // wording comes from the server
@@ -386,7 +400,9 @@ function StudyRoom() {
                     body: JSON.stringify(joinMessage),
                 });
                 dmRef.current.sendSettings();   // #3: private DM settings (incl. gender) — never in the JOIN above
-                loadRoomData();   // runs on first connect AND on every reconnect
+                // an older backend sends no pass: load anyway, so the website can be deployed first
+                clearTimeout(passTimer);
+                passTimer = setTimeout(() => { if (!roomPassRef.current) loadRoomData(); }, 3000);
             },
         });
 
@@ -394,6 +410,8 @@ function StudyRoom() {
         stompClientRef.current = stompClient;
 
         return () => {
+            clearTimeout(passTimer);
+            roomPassRef.current = null;
             stompClient.deactivate();
         };
     }, [joined, joinData.room]);
@@ -404,7 +422,7 @@ function StudyRoom() {
         try {
             const res = await fetch(`${API_URL}/api/rooms/${joinData.room}/reports`, {
                 method: "POST",
-                headers: { "Content-Type": "application/json" },
+                headers: { "Content-Type": "application/json", ...passHeaders() },
                 body: JSON.stringify({ messageId, reporterName: joinData.name, reason: reportReason }),
             });
             const answer = await res.text();   // backend sends a plain-text answer, e.g. "Reported. Mentors will review it."
@@ -528,6 +546,7 @@ function StudyRoom() {
                 `${API_URL}/api/files/upload/${joinData.room}`,
                 {
                     method: "POST",
+                    headers: passHeaders(),
                     body: formData,
                 }
             );
@@ -578,7 +597,7 @@ function StudyRoom() {
                 `${API_URL}/api/rooms/${joinData.room}/questions`,
                 {
                     method: "POST",
-                    headers: { "Content-Type": "application/json" },
+                    headers: { "Content-Type": "application/json", ...passHeaders() },
                     body: JSON.stringify({
                         studentName: joinData.name,
                         questionText: questionText,
@@ -1277,6 +1296,7 @@ function StudyRoom() {
                         roomId={joinData.room}
                         apiUrl={API_URL}
                         token={null}
+                        roomPass={roomPass}
                         isMentor={false}
                         studentName={joinData.name}
                     />

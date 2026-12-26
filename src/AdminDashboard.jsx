@@ -181,13 +181,13 @@ function AdminDashboard() {
 
   // E3: snapshot of the room — same public endpoints the student page uses
   function loadChatSnapshot() {
-    fetch(`${API_URL}/api/rooms/${room}/participants`)
-      .then((res) => res.json())
+    fetch(`${API_URL}/api/rooms/${room}/participants`, { headers: { Authorization: `Bearer ${session.token}` } })
+      .then((res) => (res.ok ? res.json() : Promise.reject(new Error("participants " + res.status))))
       .then((data) => setRoomPeople(data))
       .catch((err) => console.error("participants failed:", err));
 
-    fetch(`${API_URL}/api/rooms/${room}/messages`)
-      .then((res) => res.json())
+    fetch(`${API_URL}/api/rooms/${room}/messages`, { headers: { Authorization: `Bearer ${session.token}` } })
+      .then((res) => (res.ok ? res.json() : Promise.reject(new Error("messages " + res.status))))
       .then((data) => setChatMessages(data.filter((m) => m.type === "CHAT" || m.type === "FILE" || m.type === "MENTOR_CHAT")))
       .catch((err) => console.error("messages failed:", err));
 
@@ -201,6 +201,7 @@ function AdminDashboard() {
     const client = new Client({
       webSocketFactory: () => new SockJS(`${API_URL}/ws`),
       reconnectDelay: 5000,
+      connectHeaders: { Authorization: `Bearer ${session.token}` },   // proves this listener is a mentor
       onWebSocketClose: () => setLiveConnected(false),
       onConnect: () => {
         setLiveConnected(true);
