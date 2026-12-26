@@ -1,4 +1,5 @@
 import WhatsAppSave from "./WhatsAppSave.jsx";
+import ForgotCode from "./ForgotCode.jsx";
 import { useEffect, useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { ROOMS, STAGES } from "./rooms";
@@ -322,6 +323,7 @@ function Intro({ lookup, setLookup, message, openCode, onStart }) {
           </Field>
           <button type="submit">Check status</button>
         </form>
+        <ForgotCode />
         <ErrorText message={message} />
       </section>
     </>
