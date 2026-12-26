@@ -263,6 +263,7 @@ export const PAGES = {
           { type: "paragraph", text: "A parent or guardian can also leave their own WhatsApp number on the Parents page. It is kept and deleted the same way." },
           { type: "paragraph", text: "We also count visits by class, exam room, city, exam and school or college name. These counts carry no name, number or device code." },
           { type: "paragraph", text: "If you forget your Study Partner code and ask for it, we email it to the Gmail address you gave with your request." },
+          { type: "paragraph", text: "Notes: a note you share, with its title and your room name, is shown to people in that room until a mentor removes it. Ask us to remove yours at any time. Likes are counted once per device." },
           { type: "paragraph", text: "Room board: what you write in a post or reply, with the name you give, can be read by everyone. Posts are removed after 60 days, or earlier with your post code." },
           { type: "paragraph", text: "[REVIEW] Lawyer: confirm the consent wording for the WhatsApp number, the two-year retention and the way to withdraw." },
           { type: "subheading", text: "Your activity:" },

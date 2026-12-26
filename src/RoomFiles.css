@@ -97,3 +97,6 @@
 .room-files { text-align: left; }
 .rf-file-name { white-space: normal; }
 .rf-file-details { justify-content: flex-start; }
+.rf-subject { display: inline-block; margin: 2px 0; padding: 1px 8px; border-radius: 10px; background: #eaf0fd; color: #1457e6; font-size: 12px; }
+.rf-like-button[aria-pressed="true"] { border-color: #1457e6; color: #1457e6; font-weight: 700; }
+.rf-likes { align-self: center; font-size: 14px; }

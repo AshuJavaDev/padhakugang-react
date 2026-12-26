@@ -557,15 +557,21 @@ function StudyRoom() {
         fileInputRef.current.click();
     }
 
-    async function handleFileChange(e) {
-        let file = e.target.files[0];
+    function handleFileChange(e) {
+        const file = e.target.files[0];
         e.target.value = "";   // so choosing the same file again still triggers onChange
-        if (!file) return;
+        if (file) shareFile(file);
+    }
+
+    // used by the chat attach button and by "Share my notes" (note = { title, subject })
+    async function shareFile(chosen, note) {
+        let file = chosen;
+        let saved = false;   // true once the server has the file
 
         // Check here first, so the student gets a clear message instead of a failed request
         if (!["image/png", "image/jpeg", "application/pdf"].includes(file.type)) {
             toast.error("Only images (PNG, JPG) and PDFs can be shared.");
-            return;
+            return saved;
         }
 
         setUploading(true);
@@ -586,13 +592,19 @@ function StudyRoom() {
                     : "Tip: try a smaller photo or a screenshot, or share a link instead.")
             );
             setUploading(false);
-            return;
+            return saved;
         }
 
         const formData = new FormData();
         formData.append("file", file);
         formData.append("uploaderName", joinData.name);                 // for the upload log + "by <name>" in the Files tab
         formData.append("deviceCode", getDeviceCode() || "");
+        if (note) {
+            formData.append("note", "true");
+            formData.append("title", note.title);
+            formData.append("subject", note.subject);
+            formData.append("allowed", "true");     // the form cannot be sent without the tick
+        }
         if (isPdf) {
             const preview = await import("./pdfPreview.js").then((m) => m.default(file)).catch(() => null);
             if (preview?.blob) {
@@ -615,10 +627,11 @@ function StudyRoom() {
                 const errorData = await res.json();
                 toast.error(errorData.error || "Upload failed. Please try again.");
                 setUploading(false);
-                return;
+                return saved;
             }
 
             const data = await res.json();
+            saved = true;
 
             const fileMessage = {
                 type: "FILE",
@@ -632,7 +645,7 @@ function StudyRoom() {
                 // the file itself is saved; only the chat line could not be sent
                 toast.info("Your file is saved in the Files tab. The connection dropped, so it was not announced in chat.");
                 setUploading(false);
-                return;
+                return saved;
             }
 
             stompClientRef.current.publish({
@@ -645,6 +658,7 @@ function StudyRoom() {
         }
 
         setUploading(false);
+        return saved;
     }
 
     async function handleAskMentor() {
@@ -1411,6 +1425,8 @@ function StudyRoom() {
                         roomPass={roomPass}
                         isMentor={false}
                         studentName={joinData.name}
+                        device={getDeviceCode() || ""}
+                        onShareNote={shareFile}
                     />
                 )}
             </div>

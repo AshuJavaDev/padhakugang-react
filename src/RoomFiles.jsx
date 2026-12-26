@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import "./RoomFiles.css";
+import ShareNotes from "./ShareNotes.jsx";
 
 // Set to true to use sample files when the GET API fails.
 // Keep false for production.
@@ -89,7 +90,7 @@ function FileThumbnail({ file, apiUrl }) {
     </div>
   );
 }
-function FileCard({ file, roomId, apiUrl, isMentor, canPin, canDelete, studentName, token, roomPass, onPinChange, onDelete }) {
+function FileCard({ file, roomId, apiUrl, isMentor, canPin, canDelete, studentName, token, roomPass, onPinChange, onDelete, onLike }) {
   const [showReport, setShowReport] = useState(false);
   const [reportReason, setReportReason] = useState("");
   const [reportStatus, setReportStatus] = useState("");
@@ -175,7 +176,8 @@ function FileCard({ file, roomId, apiUrl, isMentor, canPin, canDelete, studentNa
         onClick={openFile} onKeyDown={handleCardKeyDown}>
         <FileThumbnail file={file} apiUrl={apiUrl} />
         <div className="rf-file-info">
-          <div className="rf-file-name-row"><h3 className="rf-file-name" title={file.originalName}>{file.originalName}</h3></div>
+          <div className="rf-file-name-row"><h3 className="rf-file-name" title={file.originalName}>{file.note ? file.title : file.originalName}</h3></div>
+          {file.note && file.subject && <span className="rf-subject">{file.subject}</span>}
           <div className="rf-file-details">
             <span>{formatFileSize(file.sizeBytes)}</span>
             {hasPages && <><span className="rf-dot">·</span><span>{file.pageCount} {file.pageCount === 1 ? "page" : "pages"}</span></>}
@@ -185,6 +187,9 @@ function FileCard({ file, roomId, apiUrl, isMentor, canPin, canDelete, studentNa
         </div>
       </div>
       <div className="rf-card-actions">
+        {file.note && (isMentor
+          ? <span className="rf-likes">👍 {file.likes}</span>
+          : <button type="button" className="rf-action-button rf-like-button" aria-pressed={file.liked} onClick={(event) => { stopEvent(event); onLike(file.id); }}>👍 {file.liked ? "Liked" : "Like"} · {file.likes}</button>)}
         {!isMentor && !isOwnFile && <button type="button" className="rf-action-button rf-report-button" onClick={toggleReport} disabled={Boolean(busyAction)} aria-expanded={showReport}>🚩 Report</button>}
         {canPin && <button type="button" className="rf-action-button rf-pin-button" onClick={handlePin} disabled={Boolean(busyAction)}>{busyAction === "pin" ? "Saving..." : file.pinned ? "⭐ Unpin" : "⭐ Pin"}</button>}
         {canDelete && <button type="button" className="rf-action-button rf-delete-button" onClick={handleDelete} disabled={Boolean(busyAction)}>{busyAction === "delete" ? "Deleting..." : "🗑 Delete"}</button>}
@@ -206,7 +211,7 @@ function FileCard({ file, roomId, apiUrl, isMentor, canPin, canDelete, studentNa
     </article>
   );
 }
-export default function RoomFiles({ roomId, apiUrl, token, roomPass, isMentor, canPin = false, canDelete = false, studentName }) {
+export default function RoomFiles({ roomId, apiUrl, token, roomPass, isMentor, canPin = false, canDelete = false, studentName, device = "", onShareNote }) {
   const [files, setFiles] = useState([]);
   const [search, setSearch] = useState("");
   const [debouncedSearch, setDebouncedSearch] = useState("");
@@ -225,6 +230,7 @@ export default function RoomFiles({ roomId, apiUrl, token, roomPass, isMentor, c
       try {
         const params = new URLSearchParams();
         params.set("q", debouncedSearch);
+        if (device) params.set("device", device);
         const url = buildApiUrl(apiUrl, `/api/rooms/${encodeURIComponent(roomId)}/files?${params}`);
         const response = await fetch(url, { method: "GET", headers: { ...getHeaders(token), ...(roomPass && { "X-Room-Pass": roomPass }) }, signal: controller.signal });
         if (!response.ok) throw new Error("Could not load room files.");
@@ -248,16 +254,30 @@ export default function RoomFiles({ roomId, apiUrl, token, roomPass, isMentor, c
     }
     loadFiles();
     return () => controller.abort();
-  }, [roomId, apiUrl, token, roomPass, debouncedSearch, retryKey]);
+  }, [roomId, apiUrl, token, roomPass, debouncedSearch, retryKey, device]);
   function handlePinChange(fileId, pinned) {
     setFiles((previousFiles) => previousFiles.map((file) => file.id === fileId ? { ...file, pinned } : file));
   }
   function handleDelete(fileId) { setFiles((previousFiles) => previousFiles.filter((file) => file.id !== fileId)); }
+  async function handleLike(fileId) {
+    try {
+      const response = await fetch(buildApiUrl(apiUrl, `/api/rooms/${encodeURIComponent(roomId)}/files/${fileId}/like`), {
+        method: "POST",
+        headers: { ...getHeaders(token, true), ...(roomPass && { "X-Room-Pass": roomPass }) },
+        body: JSON.stringify({ device }),
+      });
+      if (!response.ok) return;
+      const result = await response.json();
+      setFiles((previousFiles) => previousFiles.map((file) => file.id === fileId ? { ...file, ...result } : file));
+    } catch { /* no internet: the button simply stays as it was */ }
+  }
   function handleRetry() { setRetryKey((previous) => previous + 1); }
   const pinnedFiles = files.filter((file) => file.pinned);
-  const regularFiles = files.filter((file) => !file.pinned);
+  // notes: most liked first; files with the same likes stay newest first
+  const notes = files.filter((file) => !file.pinned && file.note).sort((a, b) => b.likes - a.likes);
+  const regularFiles = files.filter((file) => !file.pinned && !file.note);
   function renderCards(items) {
-    return <div className="rf-grid">{items.map((file) => <FileCard key={file.id} file={file} roomId={roomId} apiUrl={apiUrl} token={token} roomPass={roomPass} isMentor={isMentor} canPin={canPin} canDelete={canDelete} studentName={studentName} onPinChange={handlePinChange} onDelete={handleDelete} />)}</div>;
+    return <div className="rf-grid">{items.map((file) => <FileCard key={file.id} file={file} roomId={roomId} apiUrl={apiUrl} token={token} roomPass={roomPass} isMentor={isMentor} canPin={canPin} canDelete={canDelete} studentName={studentName} onPinChange={handlePinChange} onDelete={handleDelete} onLike={handleLike} />)}</div>;
   }
   return (
     <section className="room-files">
@@ -265,6 +285,11 @@ export default function RoomFiles({ roomId, apiUrl, token, roomPass, isMentor, c
         <div className="rf-heading"><h2>📁 Files</h2><p>Study notes and files shared in this room</p></div>
         <span className="rf-file-count" aria-live="polite">{loading ? "Loading..." : `${files.length} ${files.length === 1 ? "file" : "files"}`}</span>
       </div>
+      {!isMentor && onShareNote && <ShareNotes onShare={async (file, note) => {
+        const done = await onShareNote(file, note);
+        if (done) handleRetry();
+        return done;
+      }} />}
       <div className="rf-search-container">
         <span className="rf-search-icon" aria-hidden="true">🔍</span>
         <input type="search" className="rf-search-input" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search files..." aria-label="Search room files" />
@@ -275,6 +300,7 @@ export default function RoomFiles({ roomId, apiUrl, token, roomPass, isMentor, c
       {!loading && !error && files.length === 0 && <div className="rf-state rf-empty-state"><span className="rf-state-icon">📂</span><h3>{debouncedSearch ? "No matching files" : "No files shared yet"}</h3><p>{debouncedSearch ? "Try searching with a different file name." : "Files shared in this study room will appear here."}</p></div>}
       {!loading && !error && files.length > 0 && <div className="rf-content">
         {pinnedFiles.length > 0 && <section className="rf-section rf-important-section" aria-label="Important files"><div className="rf-section-header"><h3>⭐ Important</h3><span>{pinnedFiles.length}</span></div>{renderCards(pinnedFiles)}</section>}
+        {notes.length > 0 && <section className="rf-section" aria-label="Student notes"><div className="rf-section-header"><h3>📝 Notes</h3><span>{notes.length}</span></div>{renderCards(notes)}</section>}
         {regularFiles.length > 0 && <section className="rf-section" aria-label="Room files"><div className="rf-section-header"><h3>All Files</h3><span>{regularFiles.length}</span></div>{renderCards(regularFiles)}</section>}
       </div>}
     </section>
