@@ -9,6 +9,7 @@ const TITLES = {
   "/tribute": "Tribute",
   "/check": "Check your code",
   "/parents": "For parents",
+  "/board": "Room board",
   "/terms": "Terms & Conditions",
   "/privacy": "Privacy Policy",
   "/grievance": "Grievance",
