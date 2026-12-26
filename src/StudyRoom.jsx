@@ -588,6 +588,13 @@ function StudyRoom() {
         formData.append("file", file);
         formData.append("uploaderName", joinData.name);                 // for the upload log + "by <name>" in the Files tab
         formData.append("deviceCode", getDeviceCode() || "");
+        if (isPdf) {
+            const preview = await import("./pdfPreview.js").then((m) => m.default(file)).catch(() => null);
+            if (preview?.blob) {
+                formData.append("thumb", preview.blob, "page1.jpg");
+                formData.append("pageCount", preview.pages);
+            }
+        }
 
         try {
             const res = await fetch(
@@ -1228,6 +1235,13 @@ function StudyRoom() {
                                                 msg.content
                                             )}
                                             {reportControls(msg)}
+                                            <img
+                                                className="pg-chat-thumb"
+                                                src={`${API_URL}${msg.fileUrl}`.replace("/api/files/download/", "/api/files/thumb/")}
+                                                alt=""
+                                                loading="lazy"
+                                                onError={(e) => { e.currentTarget.style.display = "none"; }}
+                                            />
                                         </p>
                                     );
                                 }
