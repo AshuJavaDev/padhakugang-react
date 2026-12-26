@@ -71,6 +71,11 @@ export default function TributeAdmin({ onExpired }) {
           <li key={p.id}>
             <span>{p.name}<small>{GROUPS[p.category]} · messages {p.commentsOpen ? "on" : "off"}</small></span>
             <button type="button" onClick={() => setForm({ ...EMPTY, ...p })}>Edit</button>
+            <button type="button" disabled={busy} onClick={async () => {
+              if (!window.confirm(`Remove ${p.name} and all messages for them? This cannot be undone.`)) return;
+              const ok = await send(`/admin/tribute/companions/${p.id}`, { method: "DELETE" }, "Removed.");
+              if (ok && form.id === p.id) setForm(EMPTY);
+            }}>Remove</button>
           </li>
         ))}
       </ul>

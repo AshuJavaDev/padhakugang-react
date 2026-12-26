@@ -9,7 +9,7 @@ const WORDS = {
   CHANGE_POWERS: "changed powers of",
   DELETE_CONTACT: "deleted the number of",
   ANNOUNCE: "announced", REMOVE_ANNOUNCEMENT: "removed the announcement",
-  ADD_TRIBUTE: "added to Tribute", EDIT_TRIBUTE: "edited in Tribute", DELETE_TRIBUTE_MESSAGE: "deleted a tribute message from",
+  ADD_TRIBUTE: "added to Tribute", EDIT_TRIBUTE: "edited in Tribute", DELETE_TRIBUTE: "removed from Tribute", DELETE_TRIBUTE_MESSAGE: "deleted a tribute message from",
 };
 
 // Super admin only: the latest moderation actions, newest first.
