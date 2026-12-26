@@ -29,7 +29,7 @@ function loadPosts() {
   return fetch(`${API_URL}/api/board`).then((res) => (res.ok ? res.json() : [])).catch(() => []);
 }
 
-function Replies({ postId }) {
+function Replies({ postId, onReply }) {
   const [list, setList] = useState([]);
   const [form, setForm] = useState({ name: "", text: "", adult: false });
   const [note, setNote] = useState("");
@@ -44,6 +44,7 @@ function Replies({ postId }) {
     setNote("");
     setForm({ ...form, text: "" });
     read();
+    onReply();
   }
 
   return (
@@ -142,7 +143,7 @@ export default function RoomBoard() {
           <p>{p.details}</p>
           <button type="button" onClick={() => setOpen(open === p.id ? null : p.id)}>💬 Replies ({p.comments})</button>
           <button type="button" onClick={() => report(p.id)}>🚩 Report</button>
-          {open === p.id && <Replies postId={p.id} />}
+          {open === p.id && <Replies postId={p.id} onReply={refresh} />}
         </article>
       ))}
 
