@@ -11,6 +11,7 @@ import MentorActivity from "./MentorActivity.jsx";
 import AnnounceTab from "./AnnounceTab.jsx";
 import TributeAdmin from "./TributeAdmin.jsx";
 import ContactsTab from "./ContactsTab.jsx";
+import StatsTab from "./StatsTab.jsx";
 import { useToast } from "./toast.jsx";
 
 
@@ -446,7 +447,7 @@ function AdminDashboard() {
           { id: "radar", label: `🚩 On radar (${radarGroups.length})` },
           { id: "files", label: "📁 Files" },
           ...(isSuper || myPerms.includes("ANNOUNCE") ? [{ id: "announce", label: "📣 Announce" }] : []),
-          ...(isSuper ? [{ id: "mentors", label: "👥 Mentors" }, { id: "activity", label: "🧾 Activity" }, { id: "tribute", label: "🕯️ Tribute" }, { id: "contacts", label: "📱 Contacts" }] : []),
+          ...(isSuper ? [{ id: "mentors", label: "👥 Mentors" }, { id: "activity", label: "🧾 Activity" }, { id: "tribute", label: "🕯️ Tribute" }, { id: "contacts", label: "📱 Contacts" }, { id: "stats", label: "📊 Counts" }] : []),
         ].map((t) => (
           <button
             key={t.id}
@@ -485,6 +486,8 @@ function AdminDashboard() {
       {tab === "mentors" && isSuper && <MentorSwitches onExpired={() => setExpired(true)} />}
 
       {tab === "announce" && <AnnounceTab room={room} isSuper={isSuper} onExpired={() => setExpired(true)} />}
+
+      {tab === "stats" && isSuper && <StatsTab onExpired={() => setExpired(true)} />}
 
       {tab === "contacts" && isSuper && <ContactsTab onExpired={() => setExpired(true)} />}
 

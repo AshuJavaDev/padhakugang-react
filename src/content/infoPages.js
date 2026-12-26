@@ -260,6 +260,8 @@ export const PAGES = {
             ]
           },
           { type: "paragraph", text: "About the WhatsApp number: we keep it with your name, room, class or stage and city to know our students. We will ask you before sending any message to it. It is not shown to other students or mentors, not used for outside advertising, and not sold or shared. You can ask us to delete it by writing to the Grievance Officer. It is deleted if you have not visited for two years." },
+          { type: "paragraph", text: "A parent or guardian can also leave their own WhatsApp number on the Parents page. It is kept and deleted the same way." },
+          { type: "paragraph", text: "We also count visits by class, exam room, city, exam and school or college name. These counts carry no name, number or device code." },
           { type: "paragraph", text: "[REVIEW] Lawyer: confirm the consent wording for the WhatsApp number, the two-year retention and the way to withdraw." },
           { type: "subheading", text: "Your activity:" },
           {

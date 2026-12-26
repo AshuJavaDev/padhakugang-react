@@ -8,6 +8,7 @@ const TITLES = {
   "/study-partner": "Study Partner",
   "/tribute": "Tribute",
   "/check": "Check your code",
+  "/parents": "For parents",
   "/terms": "Terms & Conditions",
   "/privacy": "Privacy Policy",
   "/grievance": "Grievance",

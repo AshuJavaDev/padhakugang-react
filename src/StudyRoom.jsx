@@ -938,6 +938,21 @@ function StudyRoom() {
                     </p>
                 </div>
 
+                {["class-6-8", "class-9-10", "class-11", "class-12"].includes(joinData.stage) && (
+                    <p style={{ marginTop: 12, fontSize: 13 }}>
+                        Parents can leave their own WhatsApp number:{" "}
+                        {React.createElement(
+                            "a",
+                            {
+                                href: `https://wa.me/?text=${encodeURIComponent(`PadhakuGang parents page: ${window.location.origin}/parents`)}`,
+                                target: "_blank",
+                                rel: "noopener noreferrer",
+                            },
+                            "send the link home"
+                        )}
+                    </p>
+                )}
+
                 {takesPhone && (
                     <div style={{ marginTop: 12, fontSize: 13 }}>
                         <label>
@@ -969,7 +984,13 @@ function StudyRoom() {
                             { href: "/terms", target: "_blank", rel: "noreferrer" },
                             "Terms and Conditions"
                         )}{" "}
-                        of the room and I have read it
+                        of the room and the{" "}
+                        {React.createElement(
+                            "a",
+                            { href: "/privacy", target: "_blank", rel: "noreferrer" },
+                            "Privacy Policy"
+                        )}{" "}
+                        and I have read them
                     </label>
                 </div>
 

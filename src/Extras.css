@@ -27,3 +27,5 @@
 .pg-list li { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px solid #eee; overflow-wrap: anywhere; }
 .pg-list li > span { min-width: 0; }
 .pg-list small { display: block; color: #5a657c; font-size: 12px; }
+.pg-parents { max-width: 520px; margin: 0 auto; padding: 16px 14px; }
+.pg-check input { flex: none; }
