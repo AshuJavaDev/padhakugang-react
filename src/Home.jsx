@@ -4,6 +4,7 @@ import { ROOMS } from "./rooms";
 import { API_URL } from "./config";
 import "./Home.css";
 import Announcements from "./Announcements.jsx";
+import { PAGE_PACER_URL, MENTOR_FORM_URL } from "./config.js";
 
 const WORLDS = [
   { id: "SCHOOL", title: "School", icon: "📚" },
@@ -174,6 +175,20 @@ function Home() {
             <p>Find someone preparing for your exam to study with.</p>
             <Link className="pg-home-text-link" to="/study-partner">Find a partner</Link>
           </article>
+          <article className="pg-home-card pg-home-feature">
+            <span className="pg-home-feature-icon" aria-hidden="true">📖</span>
+            <h3>Page Pacer</h3>
+            <p>Read your PDF against a timer, part by part. Your file stays on your device.</p>
+            <a className="pg-home-text-link" href={PAGE_PACER_URL} target="_blank" rel="noopener noreferrer">Open Page Pacer ↗</a>
+          </article>
+          {MENTOR_FORM_URL && (
+            <article className="pg-home-card pg-home-feature">
+              <span className="pg-home-feature-icon" aria-hidden="true">🎓</span>
+              <h3>Become a mentor</h3>
+              <p>Cleared an exam, teaching, or a professional? Help students in a room.</p>
+              <a className="pg-home-text-link" href={MENTOR_FORM_URL} target="_blank" rel="noopener noreferrer">Fill the form ↗</a>
+            </article>
+          )}
         </div>
       </section>
 

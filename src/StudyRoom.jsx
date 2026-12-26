@@ -11,6 +11,8 @@ import RoomWelcome from "./RoomWelcome.jsx";   // card 24
 import RoomRulesBox, { hasAcceptedRules } from "./RoomRulesBox.jsx";   // card 24
 import WhatsAppSave from "./WhatsAppSave.jsx";
 import StudyTimer from "./StudyTimer.jsx";
+import RoomPolls from "./RoomPolls.jsx";
+import { PAGE_PACER_URL } from "./config.js";
 import Announcements from "./Announcements.jsx";
 import { RoomNotice, ConnectionBar, UploadRules } from "./RoomStatus.jsx";
 import { useToast } from "./toast.jsx";
@@ -125,6 +127,7 @@ function StudyRoom() {
     const [askUploadRules, setAskUploadRules] = useState(false);
     const [announcements, setAnnouncements] = useState([]);
     const [announceVersion, setAnnounceVersion] = useState(0);   // bumped when the server says the list changed
+    const [pollVersion, setPollVersion] = useState(0);
 
     // #2b: start with the saved details (if any), but always with an empty mood
     const [joinData, setJoinData] = useState(() => ({
@@ -397,6 +400,8 @@ function StudyRoom() {
                         );
                     } else if (received.type === "ANNOUNCEMENT") {
                         setAnnounceVersion((v) => v + 1);
+                    } else if (received.type === "POLL") {
+                        setPollVersion((v) => v + 1);
                     } else if (received.type === "MENTOR_ANSWER") {
                         loadAnswers(0);                       // refresh the Mentor tab list
                         setUnreadAnswers((n) => n + 1);       // red dot on the tab
@@ -1113,6 +1118,8 @@ function StudyRoom() {
                 <ConnectionBar connected={connected} />
                 <Announcements items={announcements} />
                 <StudyTimer />
+                <a className="pg-tool-link" href={PAGE_PACER_URL} target="_blank" rel="noopener noreferrer">📖 Page Pacer: timed PDF reading ↗</a>
+                <RoomPolls room={joinData.room} pass={roomPass} device={getDeviceCode()} version={pollVersion} />
 
 
                 {import.meta.env.DEV && (

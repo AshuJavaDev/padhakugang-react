@@ -35,3 +35,12 @@
 .pg-post h3 { margin: 0 0 4px; }
 .pg-post button { margin: 4px 8px 0 0; }
 .pg-warn { background: #fff6e0; border-radius: 8px; padding: 8px 10px; }
+.pg-polls { margin: 0 0 12px; text-align: left; }
+.pg-poll { border: 1px solid #dbe2ef; border-radius: 12px; padding: 10px 12px; margin: 8px 0; overflow-wrap: anywhere; }
+.pg-poll p { margin: 0 0 8px; }
+.pg-poll small { display: block; color: #5b6478; font-weight: 400; }
+.pg-option { display: flex; justify-content: space-between; gap: 10px; width: 100%; min-height: 44px; margin: 6px 0; padding: 8px 12px; border: 1px solid #c4cde0; border-radius: 8px; background: #fff; color: #172033; font: inherit; text-align: left; cursor: pointer; }
+.pg-option:disabled { cursor: default; }
+.pg-option.mine { border-color: #1457e6; border-width: 2px; }
+.pg-option.right { background: #e5f6ea; border-color: #1b7a43; }
+.pg-tool-link { display: inline-block; margin: 0 0 12px; padding: 10px 14px; border: 1px solid #1457e6; border-radius: 8px; color: #1457e6; font-weight: 600; text-decoration: none; }
