@@ -39,10 +39,10 @@ function waitFor(list, pred, ms = 3000) {
 // true if NO matching message arrives within ms
 async function never(list, pred, ms = 1500) { await sleep(ms); return !list.some(pred); }
 
-async function http(method, path, body, token) {
+async function http(method, path, body, token, pass) {
     const res = await fetch(API + path, {
         method,
-        headers: { "Content-Type": "application/json", ...(token ? { Authorization: "Bearer " + token } : {}) },
+        headers: { "Content-Type": "application/json", ...(token ? { Authorization: "Bearer " + token } : {}), ...(pass ? { "X-Room-Pass": pass } : {}) },
         body: body ? JSON.stringify(body) : undefined,
     });
     const text = await res.text();
@@ -51,7 +51,12 @@ async function http(method, path, body, token) {
     return { status: res.status, data };
 }
 
-const participants = async () => (await http("GET", `/api/rooms/${ROOM}/participants`)).data || [];
+// reading the room needs a "room pass" (given to a connection after it joins); older backends ignore it
+let readerPass = null;
+const participants = async () => {
+    const r = await http("GET", `/api/rooms/${ROOM}/participants`, null, null, readerPass);
+    return Array.isArray(r.data) ? r.data : [];
+};
 
 // one fake student: connects, listens to the room topic + private DM letterbox, joins the room
 async function student(name, { stage = "graduate", privacy = false, gender = null, join = true,
@@ -68,7 +73,11 @@ async function student(name, { stage = "graduate", privacy = false, gender = nul
         s.client.activate();
     });
     s.client.subscribe("/user/queue/dm", (m) => s.dm.push(JSON.parse(m.body)));
-    s.client.subscribe("/user/queue/notice", (m) => s.notice.push(JSON.parse(m.body)));   // private KICK / MUTE / JOIN_DENIED
+    s.client.subscribe("/user/queue/notice", (m) => {
+        const n = JSON.parse(m.body);
+        if (n.type === "ROOM_PASS") { s.pass = n.content; if (!readerPass) readerPass = n.content; }
+        s.notice.push(n);
+    });   // private KICK / MUTE / JOIN_DENIED
     s.client.subscribe(`/topic/room/${ROOM}`, (m) => s.topic.push(JSON.parse(m.body)));
     s.send = (body) => s.client.publish({ destination: `/app/chat/${ROOM}`, body: JSON.stringify(body) });
     s.dmSend = (body) => s.client.publish({ destination: "/app/dm", body: JSON.stringify(body) });
@@ -205,11 +214,11 @@ async function main() {
 
         // ---------------------------------------------------------------
         section("5. Reports");
-        const r1 = await http("POST", `/api/rooms/${ROOM}/reports`, { messageId: chat?.id, reporterName: A.name, reason: "SPAM" });
+        const r1 = await http("POST", `/api/rooms/${ROOM}/reports`, { messageId: chat?.id, reporterName: A.name, reason: "SPAM" }, null, A.pass);
         check("Room report: A reports B's message → 201", r1.status === 201, `got ${r1.status} ${JSON.stringify(r1.data)}`);
-        const r2 = await http("POST", `/api/rooms/${ROOM}/reports`, { messageId: chat?.id, reporterName: A.name, reason: "SPAM" });
+        const r2 = await http("POST", `/api/rooms/${ROOM}/reports`, { messageId: chat?.id, reporterName: A.name, reason: "SPAM" }, null, A.pass);
         check("Reporting the same message twice → 409", r2.status === 409, `got ${r2.status}`);
-        const r3 = await http("POST", `/api/rooms/${ROOM}/reports`, { messageId: chat?.id, reporterName: B.name, reason: "SPAM" });
+        const r3 = await http("POST", `/api/rooms/${ROOM}/reports`, { messageId: chat?.id, reporterName: B.name, reason: "SPAM" }, null, B.pass);
         check("Reporting your own message → 400", r3.status === 400, `got ${r3.status}`);
 
         A.dmSend({ type: "CLOSE", to: B.name });
@@ -228,10 +237,13 @@ async function main() {
 
         // ---------------------------------------------------------------
         section("6. Files");
+        // a real 1x1 picture: the server checks the file's first bytes, not just its name
+        const PNG = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==", "base64");
         const upload = async (room, name) => {
             const fd = new FormData();
-            fd.append("file", new Blob([`smoke ${RUN}`], { type: "image/png" }), name);
-            const res = await fetch(`${API}/api/files/upload/${room}`, { method: "POST", body: fd });
+            fd.append("file", new Blob([PNG], { type: "image/png" }), name);
+            fd.append("uploaderName", A.name);
+            const res = await fetch(`${API}/api/files/upload/${room}`, { method: "POST", body: fd, headers: A.pass ? { "X-Room-Pass": A.pass } : {} });
             let data = null; try { data = await res.json(); } catch { /* empty */ }
             return { status: res.status, data };
         };
@@ -243,7 +255,7 @@ async function main() {
         check("Upload named ../../evil.png stays inside the room folder",
             up2.status === 200 && !(up2.data?.downloadUrl || "").includes(".."), JSON.stringify(up2.data));
         const up3 = await upload("no-such-room", `x-${RUN}.png`);
-        check("Upload to an unknown room → 400", up3.status === 400, `got ${up3.status}`);
+        check("Upload to an unknown room is refused", up3.status === 400 || up3.status === 403, `got ${up3.status}`);
         const bad = await fetch(`${API}/api/files/download/${ROOM}/not-a-real-name.png`);
         check("Download with a made-up file name → 400", bad.status === 400, `got ${bad.status}`);
         if (up1.data?.downloadUrl) {
