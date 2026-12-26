@@ -149,8 +149,9 @@ function Home() {
           </article>
           <article className="pg-home-card pg-home-feature">
             <span className="pg-home-feature-icon" aria-hidden="true">🤝</span>
-            <h3>Study Partner <span className="pg-home-soon">Coming soon</span></h3>
-            <p>A space for finding someone to study with.</p>
+            <h3>Study Partner</h3>
+            <p>Find someone preparing for your exam to study with.</p>
+            <Link className="pg-home-text-link" to="/study-partner">Find a partner</Link>
           </article>
         </div>
       </section>

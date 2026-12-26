@@ -118,3 +118,15 @@ body { margin: 0; }
 .pg-join label input[type='checkbox'] { margin: 0 8px 0 0; }
 #root > .pg-footer { margin-top: auto; }
 #root :has(+ .pg-footer) { margin-bottom: 24px; }
+
+/* thumbs need room: nothing you tap is shorter than 40px on a phone */
+@media (max-width: 700px) {
+  :where(button, select, input:not([type='checkbox'], [type='radio'], [type='range'])) { min-height: 40px; }
+}
+/* button labels stay on one line; the row wraps instead */
+.pg-join button, .pg-composer button { white-space: nowrap; }
+.pg-join p, .pg-join small { font-size: max(12px, 1em); }
+/* respect phones set to "reduce motion" */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}

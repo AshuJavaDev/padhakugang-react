@@ -733,7 +733,7 @@ function StudyRoom() {
 
                 <input
                     type="text"
-                    placeholder="Your name *"
+                    aria-label="Your name" placeholder="Your name *"
                     maxLength={40}
                     value={joinData.name}
                     onChange={(e) => updateField("name", e.target.value)}
@@ -742,7 +742,7 @@ function StudyRoom() {
                 {/* #2: exam room first, with who it is open to */}
                 <div style={{ marginTop: 10 }}>
                     <label>Exam room: * </label>
-                    <select
+                    <select aria-label="Exam room"
                         value={joinData.room}
                         onChange={(e) => updateField("room", e.target.value)}
                     >
@@ -754,7 +754,7 @@ function StudyRoom() {
                         ))}
                     </select>
                     {joinData.room && (
-                        <p style={{ fontSize: 11, color: "#51607d", margin: "2px 0 0" }}>
+                        <p style={{ fontSize: 12, color: "#51607d", margin: "2px 0 0" }}>
                             👥 Open to: {openToText(joinData.room)}
                         </p>
                     )}
@@ -763,7 +763,7 @@ function StudyRoom() {
                 {/* #1: class / stage (required) */}
                 <div style={{ marginTop: 10 }}>
                     <label>You are: * </label>
-                    <select
+                    <select aria-label="You are"
                         value={joinData.stage}
                         onChange={(e) => updateField("stage", e.target.value)}
                     >
@@ -796,7 +796,7 @@ function StudyRoom() {
                 <div style={{ marginTop: 10 }}>
                     <input
                         type="text"
-                        placeholder="Name of upcoming exam preparing for"
+                        aria-label="Name of upcoming exam preparing for" placeholder="Name of upcoming exam preparing for"
                         value={joinData.exam}
                         onChange={(e) => updateField("exam", e.target.value)}
                     />
@@ -805,7 +805,7 @@ function StudyRoom() {
                 <div style={{ marginTop: 10 }}>
                     <input
                         type="text"
-                        placeholder="College / University"
+                        aria-label="College / University" placeholder="College / University"
                         value={joinData.college}
                         onChange={(e) => updateField("college", e.target.value)}
                     />
@@ -813,7 +813,7 @@ function StudyRoom() {
                 <div style={{ marginTop: 10 }}>
                     <input
                         type="text"
-                        placeholder="City / State"
+                        aria-label="City / State" placeholder="City / State"
                         value={joinData.city}
                         onChange={(e) => updateField("city", e.target.value)}
                     />
@@ -821,7 +821,7 @@ function StudyRoom() {
                 <div style={{ marginTop: 10 }}>
                     <input
                         type="text"
-                        placeholder="Subject/topic studying right now"
+                        aria-label="Subject/topic studying right now" placeholder="Subject/topic studying right now"
                         value={joinData.subject}
                         onChange={(e) => updateField("subject", e.target.value)}
                     />
@@ -829,7 +829,7 @@ function StudyRoom() {
                 <div style={{ marginTop: 10 }}>
                     <input
                         type="text"
-                        placeholder="One-line bio"
+                        aria-label="One-line bio" placeholder="One-line bio"
                         value={joinData.bio}
                         onChange={(e) => updateField("bio", e.target.value)}
                     />
@@ -837,7 +837,7 @@ function StudyRoom() {
 
                 <div style={{ marginTop: 10 }}>
                     <label>Looking for: </label>
-                    <select
+                    <select aria-label="Looking for"
                         value={joinData.lookingFor}
                         onChange={(e) => updateField("lookingFor", e.target.value)}
                     >
@@ -855,7 +855,7 @@ function StudyRoom() {
                     <label>
                         Gender{joinData.lookingFor === "Need a study partner" ? " *" : " (optional)"}:{" "}
                     </label>
-                    <select
+                    <select aria-label="Gender"
                         value={joinData.gender}
                         onChange={(e) => updateField("gender", e.target.value)}
                     >
@@ -866,7 +866,7 @@ function StudyRoom() {
                             </option>
                         ))}
                     </select>
-                    <p style={{ fontSize: 11, color: "#51607d", margin: "2px 0 0" }}>
+                    <p style={{ fontSize: 12, color: "#51607d", margin: "2px 0 0" }}>
                         Not shown to others in the room.
                     </p>
                 </div>
@@ -1150,7 +1150,7 @@ function StudyRoom() {
                             </button>
                             <input
                                 type="text"
-                                placeholder="Type a message"
+                                aria-label="Type a message" placeholder="Type a message"
                                 value={messageInput}
                                 onChange={(e) => setMessageInput(e.target.value)}
                                 onKeyDown={(e) => {
@@ -1172,7 +1172,7 @@ function StudyRoom() {
                             <textarea
                                 rows={3}
                                 style={{ width: "100%" }}
-                                placeholder="Type your question for this room's mentors..."
+                                aria-label="Type your question for this room's mentors..." placeholder="Type your question for this room's mentors..."
                                 value={questionText}
                                 maxLength={1000}
                                 onChange={(e) => setQuestionText(e.target.value)}
@@ -1242,7 +1242,7 @@ function StudyRoom() {
                                     >
                                         <strong>🎓 Mentor · {a.answeredBy}</strong>
                                         <p style={{ margin: "4px 0 0", whiteSpace: "pre-line" }}>{a.answer}</p>
-                                        <p style={{ margin: "4px 0 0", fontSize: 11, color: "#51607d" }}>
+                                        <p style={{ margin: "4px 0 0", fontSize: 12, color: "#51607d" }}>
                                             {new Date(a.answeredAt).toLocaleString("en-IN", {
                                                 day: "numeric",
                                                 month: "short",
