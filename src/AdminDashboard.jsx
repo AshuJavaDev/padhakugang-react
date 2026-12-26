@@ -434,7 +434,7 @@ function AdminDashboard() {
       )}
 
       {/* tabs */}
-      <div style={{ display: "flex", gap: 6, marginBottom: 14 }}>
+      <div style={{ display: "flex", flexWrap: "wrap", gap: 6, marginBottom: 14 }}>
         {[
           { id: "pending", label: `⏳ Pending (${pending.length})` },
           { id: "answered", label: `✅ Recently answered (${groups.length})` },
@@ -447,7 +447,7 @@ function AdminDashboard() {
             key={t.id}
             onClick={() => setTab(t.id)}
             style={{
-              flex: 1,
+              flex: "1 0 96px",
               padding: "10px 4px",
               border: "none",
               borderBottom: tab === t.id ? `3px solid ${BLUE}` : "3px solid #ddd",
