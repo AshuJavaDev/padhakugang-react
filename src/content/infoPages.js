@@ -643,11 +643,11 @@ export const PAGES = {
       },
       {
         "q": "Who runs PadhakuGang?",
-        "a": "PadhakuGang is a free student community. PadhakuGang is built by Ashutosh Narayan, a self-taught developer from Dhanbad, Jharkhand, who spent years preparing for competitive exams and wanted to build the study room he wished he had."
+        "a": "PadhakuGang is a free student community. We are Padhakus too. PadhakuGang is built in Dhanbad, Jharkhand, by Padhakus who spent years preparing for competitive exams, and we built the study room we wished we had."
       },
       {
         "q": "PadhakuGang कौन चलाता है?",
-        "a": "PadhakuGang छात्रों की एक फ्री community है। PadhakuGang को Ashutosh Narayan ने बनाया है। वे झारखंड के धनबाद के एक self-taught developer हैं, जिन्होंने कई साल competitive exams की तैयारी की और वही study room बनाना चाहा जो उन्हें खुद चाहिए था।"
+        "a": "PadhakuGang छात्रों की एक फ्री community है। हम भी पढ़ाकू हैं। PadhakuGang को झारखंड के धनबाद में उन पढ़ाकुओं ने बनाया है जिन्होंने कई साल competitive exams की तैयारी की, और हमने वही study room बनाया जो हमें खुद चाहिए था।"
       }
     ],
   },
@@ -665,7 +665,7 @@ export const PAGES = {
           { type: "paragraph", text: "PadhakuGang is a friendly online study-room community for students across India. Choose a room for your exam or class, enter a nickname and start chatting—no account or password needed. Meet students preparing for similar goals, discuss GK, Maths, NCERT and other subjects, and share notes or PDFs that you have permission to share. You can also ask questions in room chat, where volunteer mentors and fellow students may help." },
           { type: "paragraph", text: "School students in Class 6–10 have separate rooms. We want every student to feel welcome, respected and comfortable saying no to unwanted messages." },
           { type: "paragraph", text: "Our promise is simple: 100% free, no ads in your way, study together." },
-          { type: "paragraph", text: "PadhakuGang is built by Ashutosh Narayan, a self-taught developer from Dhanbad, Jharkhand, who spent years preparing for competitive exams and wanted to build the study room he wished he had." }
+          { type: "paragraph", text: "We are Padhakus too. PadhakuGang is built in Dhanbad, Jharkhand, by Padhakus who spent years preparing for competitive exams, and we built the study room we wished we had." }
         ]
       },
       {
@@ -676,7 +676,7 @@ export const PAGES = {
           { type: "paragraph", text: "PadhakuGang पूरे भारत के छात्रों के लिए एक दोस्ताना online study-room community है। अपना exam या class चुनें, nickname डालें और chat शुरू करें। Account या password की ज़रूरत नहीं। एक जैसी तैयारी कर रहे छात्रों से मिलें, GK, Maths, NCERT और दूसरे subjects पर चर्चा करें, और वे notes या PDFs शेयर करें जिनकी आपको अनुमति है। Room chat में सवाल भी पूछ सकते हैं; volunteer mentors और दूसरे छात्र मदद कर सकते हैं।" },
           { type: "paragraph", text: "Class 6–10 के बच्चों के लिए अलग school rooms हैं। हम चाहते हैं कि हर छात्र को यहाँ सम्मान मिले और वह किसी अनचाहे message को बिना झिझक मना कर सके।" },
           { type: "paragraph", text: "हमारा सीधा वादा है: 100% फ्री, पढ़ाई के बीच परेशान करने वाले ads नहीं, साथ मिलकर पढ़ाई।" },
-          { type: "paragraph", text: "PadhakuGang को Ashutosh Narayan ने बनाया है। वे झारखंड के धनबाद के एक self-taught developer हैं, जिन्होंने कई साल competitive exams की तैयारी की और वही study room बनाना चाहा जो उन्हें खुद चाहिए था।" },
+          { type: "paragraph", text: "हम भी पढ़ाकू हैं। PadhakuGang को झारखंड के धनबाद में उन पढ़ाकुओं ने बनाया है जिन्होंने कई साल competitive exams की तैयारी की, और हमने वही study room बनाया जो हमें खुद चाहिए था।" },
           { type: "paragraph", text: "---" }
         ]
       },
