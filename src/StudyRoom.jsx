@@ -1073,7 +1073,7 @@ function StudyRoom() {
                         {rulesAccepted
                             ? <RoomWelcome key={joinData.room} roomId={joinData.room} />
                             : <RoomRulesBox onAccept={() => setRulesAccepted(true)} />}
-                        <div>
+                        <div className="pg-msgs">
                             {messages.map((msg, index) => {
                                 if (msg.type === "MENTOR_CHAT") {
                                     return (

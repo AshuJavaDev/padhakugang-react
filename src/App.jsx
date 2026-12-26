@@ -1,5 +1,5 @@
 import {lazy, Suspense} from 'react'
-import {Routes, Route, Link} from 'react-router-dom'
+import {Routes, Route, Link, useLocation} from 'react-router-dom'
 import Home from './Home.jsx'
 import Notes from './Notes.jsx'
 import { UserContext } from './UserContext.jsx'
@@ -19,6 +19,7 @@ const CheckCode = lazy(() => import('./CheckCode.jsx'))
  
 function App() {
   usePageTitle()
+  const { pathname } = useLocation()
 
   return (
     <UserContext.Provider value = {{ nickname : "guest"}}> 
@@ -29,6 +30,8 @@ function App() {
       </div>
       <Nav />
 
+      {/* the key restarts the soft page-entry animation on every page change */}
+      <div className="pg-page" key={pathname}>
       <Suspense fallback={<main className="pg-notes"><p>Loading…</p></main>}>
       <Routes>
         <Route path = "/" element = {<Home />} />
@@ -50,6 +53,7 @@ function App() {
         <Route path="*" element={<NotFound />} />
       </Routes>
       </Suspense>
+      </div>
       <Footer />
     </div>
     </UserContext.Provider>

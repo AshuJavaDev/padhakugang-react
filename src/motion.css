@@ -1,0 +1,41 @@
+/* All movement lives here. Rules: only transform and opacity (smooth on cheap phones),
+   short, never needed to understand a page, and off when the phone asks for reduced motion.
+   "backwards" (not "forwards") so no transform stays behind and disturbs fixed pop-ups. */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes pg-rise { from { opacity: 0; transform: translateY(14px); } }
+  @keyframes pg-fade { from { opacity: 0; } }
+  @keyframes pg-pop  { from { opacity: 0; transform: translateY(8px) scale(.96); } }
+  @keyframes pg-beat { 50% { transform: scale(1.35); opacity: .55; } }
+
+  /* a new page fades in (no movement: fixed panels stay put) */
+  .pg-page { animation: pg-fade .25s ease-out backwards; }
+
+  /* home: the hero, then the cards one after another */
+  .pg-home-hero > * { animation: pg-rise .5s ease-out backwards; }
+  .pg-home-hero > :nth-child(2) { animation-delay: .08s; }
+  .pg-home-hero > :nth-child(3) { animation-delay: .16s; }
+  .pg-home-card { animation: pg-rise .45s ease-out backwards; transition: transform .2s ease, box-shadow .2s ease; }
+  .pg-home-card:nth-child(2) { animation-delay: .1s; }
+  .pg-home-card:nth-child(3) { animation-delay: .2s; }
+
+  /* where the browser can, cards arrive as you scroll to them */
+  @supports (animation-timeline: view()) {
+    .pg-home-card, .pg-home-section-heading { animation: pg-rise linear backwards; animation-timeline: view(); animation-range: entry 0% entry 70%; }
+  }
+
+  @media (hover: hover) {
+    .pg-home-card:hover { transform: translateY(-4px); box-shadow: 0 10px 24px rgba(11, 31, 75, .10); }
+  }
+
+  /* the green dot says "this is live" */
+  .pg-home-live-icon { display: inline-block; animation: pg-beat 1.8s ease-in-out infinite; }
+
+  /* a tap is felt at once */
+  button, .pg-home-primary { transition: transform .1s ease; }
+  button:active:not(:disabled), .pg-home-primary:active { transform: scale(.96); }
+
+  /* chat: each new message slides in */
+  .pg-msgs > * { animation: pg-pop .22s ease-out backwards; }
+
+  .pg-welcome, .pg-rules { animation: pg-pop .3s ease-out backwards; }
+}
