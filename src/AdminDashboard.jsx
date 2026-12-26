@@ -8,6 +8,8 @@ import { API_URL } from "./config";   // deploy: backend address in one place
 import RoomFiles from "./RoomFiles.jsx";
 import MentorSwitches from "./MentorSwitches.jsx";
 import MentorActivity from "./MentorActivity.jsx";
+import AnnounceTab from "./AnnounceTab.jsx";
+import TributeAdmin from "./TributeAdmin.jsx";
 import { useToast } from "./toast.jsx";
 
 
@@ -442,7 +444,8 @@ function AdminDashboard() {
           { id: "chat", label: "💬 Room chat" },
           { id: "radar", label: `🚩 On radar (${radarGroups.length})` },
           { id: "files", label: "📁 Files" },
-          ...(isSuper ? [{ id: "mentors", label: "👥 Mentors" }, { id: "activity", label: "🧾 Activity" }] : []),
+          ...(isSuper || myPerms.includes("ANNOUNCE") ? [{ id: "announce", label: "📣 Announce" }] : []),
+          ...(isSuper ? [{ id: "mentors", label: "👥 Mentors" }, { id: "activity", label: "🧾 Activity" }, { id: "tribute", label: "🕯️ Tribute" }] : []),
         ].map((t) => (
           <button
             key={t.id}
@@ -479,6 +482,10 @@ function AdminDashboard() {
 
       {/* MENTORS (super admin only) */}
       {tab === "mentors" && isSuper && <MentorSwitches onExpired={() => setExpired(true)} />}
+
+      {tab === "announce" && <AnnounceTab room={room} isSuper={isSuper} onExpired={() => setExpired(true)} />}
+
+      {tab === "tribute" && isSuper && <TributeAdmin onExpired={() => setExpired(true)} />}
 
       {tab === "activity" && isSuper && <MentorActivity onExpired={() => setExpired(true)} />}
 

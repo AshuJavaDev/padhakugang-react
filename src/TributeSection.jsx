@@ -1,5 +1,7 @@
 import React, { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import { API_URL } from "./config";
+import { GROUPS } from "./tributeGroups.js";
 import "./TributeSection.css";
 
 const API_BASE = `${API_URL}/api/tribute`;
@@ -11,6 +13,7 @@ function TributeSection() {
   const [rememberedCount, setRememberedCount] = useState(0);
   const [companions, setCompanions] = useState([]);
   const [page, setPage] = useState(0);
+  const [group, setGroup] = useState("");
   const [totalPages, setTotalPages] = useState(1);
 
   const [messagesLoading, setMessagesLoading] = useState(true);
@@ -31,7 +34,7 @@ function TributeSection() {
 
   useEffect(() => {
     fetchCompanions(page);
-  }, [page]);
+  }, [page, group]);
 
   const fetchMessages = () => {
     setMessagesLoading(true);
@@ -71,7 +74,7 @@ function TributeSection() {
     setCompanionsLoading(true);
     setCompanionsError("");
 
-    fetch(`${API_BASE}/companions?page=${pageNum}`)
+    fetch(`${API_BASE}/companions?page=${pageNum}${group ? `&category=${group}` : ""}`)
       .then((res) => {
         if (!res.ok) throw new Error("Failed to load companions");
         return res.json();
@@ -143,7 +146,7 @@ function TributeSection() {
   };
 
   const formatMessageDate = (msg) => {
-    const rawDate = msg.createdAt ?? msg.createdDate ?? msg.date;
+    const rawDate = msg.postedAt ?? msg.createdAt ?? msg.createdDate ?? msg.date;
     if (!rawDate) return "";
 
     const parsedDate = new Date(rawDate);
@@ -172,6 +175,14 @@ function TributeSection() {
           <p>Remember the people who remain part of our journey.</p>
         </div>
 
+        <div className="pg-tribute-tabs" role="group" aria-label="Show">
+          {[["", "All"], ["STUDENT", "Students"], ["MENTOR", "Teachers & Mentors"], ["FAMILY", "Parents & Family"]].map(([key, label]) => (
+            <button key={key} type="button" aria-pressed={group === key} onClick={() => { setGroup(key); setPage(0); }}>
+              {label}
+            </button>
+          ))}
+        </div>
+
         <div className="pg-tribute-card">
           {companionsLoading ? (
             <p className="pg-tribute-status" role="status">Loading companions...</p>
@@ -191,7 +202,9 @@ function TributeSection() {
                   <img src={c.photoUrl} alt={c.name} />
                   <div className="pg-tribute-companion-copy">
                     <h3>{c.name}</h3>
+                    <span className="pg-tribute-badge">{GROUPS[c.category]}</span>
                     <p>{c.note}</p>
+                    <Link className="pg-tribute-read" to={`/tribute/${c.id}`}>Read more →</Link>
                   </div>
                 </article>
               ))}

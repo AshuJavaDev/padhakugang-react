@@ -12,6 +12,7 @@ import NotFound from './NotFound.jsx'
 import usePageTitle from './usePageTitle.js'
 
 const TributeSection = lazy(() => import('./TributeSection.jsx'))
+const TributePerson = lazy(() => import('./TributePerson.jsx'))
 const AdminDashboard = lazy(() => import('./AdminDashboard.jsx'))
 const AdminLogin = lazy(() => import('./AdminLogin.jsx'))
 const StudyPartner = lazy(() => import('./StudyPartner'))
@@ -38,6 +39,7 @@ function App() {
         <Route path = "/notes" element = {<Notes />} />
         <Route path = "/studyroom" element = {<StudyRoom />} />
         <Route path = "/tribute" element = {<TributeSection />} />
+        <Route path = "/tribute/:id" element = {<TributePerson />} />
         <Route path = "/check" element = {<CheckCode />} />
         <Route path="/study-partner" element={<StudyPartner />} />
         <Route path = "/admin/login" element = {<AdminLogin />} />

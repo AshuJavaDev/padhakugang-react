@@ -9,6 +9,9 @@ import { API_URL } from "./config";   // deploy: backend address in one place
 import RoomFiles from "./RoomFiles.jsx";   // Files tab
 import RoomWelcome from "./RoomWelcome.jsx";   // card 24
 import RoomRulesBox, { hasAcceptedRules } from "./RoomRulesBox.jsx";   // card 24
+import WhatsAppSave from "./WhatsAppSave.jsx";
+import StudyTimer from "./StudyTimer.jsx";
+import Announcements from "./Announcements.jsx";
 import { RoomNotice, ConnectionBar, UploadRules } from "./RoomStatus.jsx";
 import { useToast } from "./toast.jsx";
 
@@ -120,6 +123,8 @@ function StudyRoom() {
     const [roomNotice, setRoomNotice] = useState(null);   // { type: "MUTE_NOTICE" | "KICK", text }
     const [rulesAccepted, setRulesAccepted] = useState(hasAcceptedRules);
     const [askUploadRules, setAskUploadRules] = useState(false);
+    const [announcements, setAnnouncements] = useState([]);
+    const [announceVersion, setAnnounceVersion] = useState(0);   // bumped when the server says the list changed
 
     // #2b: start with the saved details (if any), but always with an empty mood
     const [joinData, setJoinData] = useState(() => ({
@@ -375,6 +380,8 @@ function StudyRoom() {
                         setParticipants((prev) =>
                             prev.filter((p) => p.studentName !== received.studentName)
                         );
+                    } else if (received.type === "ANNOUNCEMENT") {
+                        setAnnounceVersion((v) => v + 1);
                     } else if (received.type === "MENTOR_ANSWER") {
                         loadAnswers(0);                       // refresh the Mentor tab list
                         setUnreadAnswers((n) => n + 1);       // red dot on the tab
@@ -418,6 +425,17 @@ function StudyRoom() {
             stompClient.deactivate();
         };
     }, [joined, joinData.room]);
+
+    // pinned notices for this room: after joining, when the pass arrives, and when a mentor changes them
+    useEffect(() => {
+        if (!joined || !roomPass) return;   // no pass yet (or an older server) → nothing to ask for
+        let live = true;
+        fetch(`${API_URL}/api/rooms/${joinData.room}/announcements`, { headers: passHeaders() })
+            .then((res) => (res.ok ? res.json() : []))
+            .then((list) => { if (live) setAnnouncements(Array.isArray(list) ? list : []); })
+            .catch(() => {});
+        return () => { live = false; setAnnouncements([]); };
+    }, [joined, joinData.room, roomPass, announceVersion]); // eslint-disable-line react-hooks/exhaustive-deps
 
 
     // E3 step 2: send a report for one message (only its server id, never the text)
@@ -1019,6 +1037,8 @@ function StudyRoom() {
                     </span>
                 </p>
                 <ConnectionBar connected={connected} />
+                <Announcements items={announcements} />
+                <StudyTimer />
 
 
                 {import.meta.env.DEV && (
@@ -1228,6 +1248,8 @@ function StudyRoom() {
                                             { href: `/check?code=${myQuestion.statusCode}`, target: "_blank", rel: "noreferrer" },
                                             "🔑 Check your answer →"
                                         )}
+                                        <WhatsAppSave code={myQuestion.statusCode} what="question"
+                                            path={`/check?code=${myQuestion.statusCode}`} />
                                     </div>
                                 </div>
                             )}

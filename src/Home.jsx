@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { ROOMS } from "./rooms";
 import { API_URL } from "./config";
 import "./Home.css";
+import Announcements from "./Announcements.jsx";
 
 const WORLDS = [
   { id: "SCHOOL", title: "School", icon: "📚" },
@@ -19,6 +20,14 @@ const FEATURES = [
 
 function Home() {
   const [liveCount, setLiveCount] = useState(null);
+  const [news, setNews] = useState([]);
+
+  useEffect(() => {
+    fetch(`${API_URL}/api/announcements`)
+      .then((r) => (r.ok ? r.json() : []))
+      .then((list) => setNews(Array.isArray(list) ? list : []))
+      .catch(() => {});   // no backend → simply no announcements
+  }, []);
 
   useEffect(() => {
     let active = true;
@@ -72,6 +81,7 @@ function Home() {
 
   return (
     <main className="pg-home">
+      <Announcements items={news} />
       <section className="pg-home-hero" aria-labelledby="pg-home-title">
         <span className="pg-home-eyebrow">100% Free · All exams</span>
         <h1 id="pg-home-title">PadhakuGang</h1>

@@ -1,3 +1,4 @@
+import WhatsAppSave from "./WhatsAppSave.jsx";
 import { useEffect, useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { ROOMS, STAGES } from "./rooms";
@@ -733,6 +734,7 @@ function CodeSlip({ code }) {
         >
           Download slip
         </button>
+        <WhatsAppSave code={code} what="Study Partner" path="/study-partner" />
       </div>
     </>
   );

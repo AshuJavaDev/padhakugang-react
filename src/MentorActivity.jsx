@@ -7,6 +7,8 @@ const WORDS = {
   PIN_FILE: "pinned", UNPIN_FILE: "unpinned", DELETE_FILE: "deleted",
   CREATE_MENTOR: "created mentor", ENABLE_MENTOR: "enabled mentor", DISABLE_MENTOR: "disabled mentor",
   CHANGE_POWERS: "changed powers of",
+  ANNOUNCE: "announced", REMOVE_ANNOUNCEMENT: "removed the announcement",
+  ADD_TRIBUTE: "added to Tribute", EDIT_TRIBUTE: "edited in Tribute", DELETE_TRIBUTE_MESSAGE: "deleted a tribute message from",
 };
 
 // Super admin only: the latest moderation actions, newest first.
