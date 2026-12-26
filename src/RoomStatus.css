@@ -20,6 +20,15 @@
 .pg-notice-ok:hover { background: #b71c1c; }
 .pg-notice-ok:focus-visible { outline: 3px solid #1457e6; outline-offset: 3px; }
 
+.pg-notice-box--info { border-color: #c9cfdd; background: #fff; color: #1f2740; box-shadow: 0 8px 28px rgba(20, 30, 60, .18); }
+.pg-notice-box--info h2 { color: #1f2740; }
+.pg-notice-box--info .pg-notice-ok { display: inline-block; margin: 0; background: #1457e6; }
+.pg-notice-actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; margin-top: 12px; }
+.pg-notice-cancel {
+  min-height: 44px; padding: 0 20px; border: 1px solid #c9cfdd; border-radius: 8px;
+  background: #fff; color: #1f2740; font: inherit; font-size: 15px; cursor: pointer;
+}
+
 /* connection line */
 .pg-connection {
   margin: 0 0 12px; padding: 8px 12px; border-radius: 8px;

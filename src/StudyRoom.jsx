@@ -9,7 +9,7 @@ import { API_URL } from "./config";   // deploy: backend address in one place
 import RoomFiles from "./RoomFiles.jsx";   // Files tab
 import RoomWelcome from "./RoomWelcome.jsx";   // card 24
 import RoomRulesBox, { hasAcceptedRules } from "./RoomRulesBox.jsx";   // card 24
-import { RoomNotice, ConnectionBar } from "./RoomStatus.jsx";
+import { RoomNotice, ConnectionBar, UploadRules } from "./RoomStatus.jsx";
 import { useToast } from "./toast.jsx";
 
 
@@ -119,6 +119,7 @@ function StudyRoom() {
     const [joined, setJoined] = useState(false);
     const [roomNotice, setRoomNotice] = useState(null);   // { type: "MUTE_NOTICE" | "KICK", text }
     const [rulesAccepted, setRulesAccepted] = useState(hasAcceptedRules);
+    const [askUploadRules, setAskUploadRules] = useState(false);
 
     // #2b: start with the saved details (if any), but always with an empty mood
     const [joinData, setJoinData] = useState(() => ({
@@ -492,17 +493,15 @@ function StudyRoom() {
         let agreed = false;
         try { agreed = localStorage.getItem(UPLOAD_RULES_KEY) === "yes"; } catch (e) { /* storage blocked → ask each time */ }
         if (!agreed) {
-            const ok = window.confirm(
-                "Before you share a file, please confirm:\n\n" +
-                "✅ This is my own material, or it's free to share (my notes, PYQs, NCERT, government material).\n" +
-                "✅ It is NOT a paid book, coaching material, or anything that breaks someone's copyright.\n" +
-                "✅ It follows the room rules.\n\n" +
-                "I am responsible for what I upload, and PadhakuGang may remove it if it breaks these rules.\n\n" +
-                "Press OK to agree and choose a file."
-            );
-            if (!ok) return;
-            try { localStorage.setItem(UPLOAD_RULES_KEY, "yes"); } catch (e) { /* ignore */ }
+            setAskUploadRules(true);
+            return;
         }
+        fileInputRef.current.click();
+    }
+
+    function agreeUploadRules() {
+        try { localStorage.setItem(UPLOAD_RULES_KEY, "yes"); } catch (e) { /* ignore */ }
+        setAskUploadRules(false);
         fileInputRef.current.click();
     }
 
@@ -973,6 +972,7 @@ function StudyRoom() {
     return (
         <div style={{ display: "flex", flexWrap: "wrap", maxWidth: 700, margin: "0 auto", padding: "0 12px", gap: 20 }}>
             {roomNotice && <RoomNotice notice={roomNotice} onClose={() => setRoomNotice(null)} />}
+            {askUploadRules && <UploadRules onAgree={agreeUploadRules} onCancel={() => setAskUploadRules(false)} />}
 
             {/* LEFT: tabs */}
             <div style={{ flex: "2 1 300px", minWidth: 0 }}>
