@@ -55,7 +55,7 @@ function AdminLogin() {
         <div style={{ marginBottom: 12 }}>
           <label>Username</label>
           <br />
-          <input
+          <input aria-label="Username"
             value={username}
             onChange={(e) => setUsername(e.target.value)}
             autoComplete="username"
@@ -65,7 +65,7 @@ function AdminLogin() {
         <div style={{ marginBottom: 12 }}>
           <label>Password</label>
           <br />
-          <input
+          <input aria-label="Password"
             type="password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}

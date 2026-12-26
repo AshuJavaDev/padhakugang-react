@@ -87,7 +87,7 @@ function CheckCode() {
             </p>
 
             <form onSubmit={handleSubmit} style={{ display: "flex", gap: 8, justifyContent: "center" }}>
-                <input
+                <input aria-label="Your question or report code"
                     type="text"
                     placeholder="Q-XXXXXX"
                     value={code}

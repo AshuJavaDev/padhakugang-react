@@ -6,6 +6,7 @@ function Nav() {
         <nav className="pg-nav" aria-label="Main">
             <NavLink to="/" end>Home</NavLink>
             <NavLink to="/studyroom">Study Room</NavLink>
+            <NavLink to="/study-partner">Study Partner</NavLink>
             <NavLink to="/notes">Notes</NavLink>
             <NavLink to="/tribute">Tribute</NavLink>
             <NavLink to="/check">🔑 Check your code</NavLink>

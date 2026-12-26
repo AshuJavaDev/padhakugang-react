@@ -1,4 +1,4 @@
-.sp-page { --sp-purple:#1457e6; --sp-blue:#1457e6; --sp-text:#20283a; --sp-muted:#697287; color:var(--sp-text); width:100%; max-width:850px; padding:16px; margin:0 auto 48px; box-sizing:border-box; text-align:left; font-family:inherit; overflow-wrap:anywhere; }
+.sp-page { --sp-purple:#1457e6; --sp-blue:#1457e6; --sp-text:#20283a; --sp-muted:#5a657c; color:var(--sp-text); width:100%; max-width:850px; padding:16px; margin:0 auto 48px; box-sizing:border-box; text-align:left; font-family:inherit; overflow-wrap:anywhere; }
 .sp-page *, .sp-page *::before, .sp-page *::after { box-sizing:border-box; }
 .sp-page .sp-head { margin:0 0 20px; }
 .sp-page .sp-home { color:var(--sp-purple); font-size:14px; font-weight:800; text-decoration:none; }

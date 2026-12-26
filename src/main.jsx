@@ -6,6 +6,7 @@ import '@fontsource/hind/500.css'
 import '@fontsource/hind/600.css'
 import '@fontsource/hind/700.css'
 import './index.css'
+import './motion.css'
 import App from './App.jsx'
 import { ToastProvider } from './toast.jsx'
 
