@@ -332,6 +332,8 @@ function StudyRoom() {
                         setMessages([]);
                         setParticipants([]);
                         setJoined(false);
+                    } else if (notice.type === "SLOW_DOWN") {
+                        toast.error(notice.content);   // the server did not send that message
                     } else if (notice.type === "NAME_ASSIGNED") {
                         // MUST #4: my name was taken by someone else → the server gave me "Name NN".
                         // From now on this is "me" everywhere (Welcome, my messages, DMs, reports, reconnects).
