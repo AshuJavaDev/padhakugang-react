@@ -7,6 +7,8 @@ export const CONTACT = {
   "takedownEmail": "padhakuganghq@gmail.com"
 };
 
+import { MENTOR_FORM_URL, FEEDBACK_FORM_URL } from "../config.js";
+
 export const PAGES = {
   terms: {
     title: "Terms & Conditions",
@@ -687,8 +689,8 @@ export const PAGES = {
             type: "list",
             items: [
               `Help with the website: Write to ${CONTACT.supportEmail} and briefly tell us what went wrong.`,
-              `Feedback or suggestions: Share them through [FEEDBACK FORM LINK] or email ${CONTACT.supportEmail}.`,
-              "Want to volunteer as a mentor? Apply here: [MENTOR FORM LINK].",
+              `Feedback or suggestions: Share them through ${FEEDBACK_FORM_URL} or email ${CONTACT.supportEmail}.`,
+              `Want to volunteer as a mentor (18+)? Apply here: ${MENTOR_FORM_URL}`,
               `Copyright or takedown complaint: Email ${CONTACT.supportEmail} with the material's description, where it appears and why you believe it should be removed.`,
               `Safety concern: Use the 🚩 button to report a message inside a room. For a serious concern, email ${CONTACT.supportEmail} with the details you can safely share. In immediate danger, call 112.`
             ]
@@ -706,8 +708,8 @@ export const PAGES = {
             type: "list",
             items: [
               `Website में मदद चाहिए: ${CONTACT.supportEmail} पर लिखें और संक्षेप में बताएँ कि क्या दिक्कत हुई।`,
-              `Feedback या सुझाव: [FEEDBACK FORM LINK] भरें या ${CONTACT.supportEmail} पर लिखें।`,
-              "Volunteer mentor बनना चाहते हैं? यहाँ apply करें: [MENTOR FORM LINK]।",
+              `Feedback या सुझाव: ${FEEDBACK_FORM_URL} भरें या ${CONTACT.supportEmail} पर लिखें।`,
+              `Volunteer mentor बनना चाहते हैं (18+)? यहाँ apply करें: ${MENTOR_FORM_URL}`,
               `Copyright या content हटाने की शिकायत: ${CONTACT.supportEmail} पर material की जानकारी, वह कहाँ दिख रहा है और उसे हटाने का कारण भेजें।`,
               `Safety की चिंता: Room में किसी message को 🚩 से report करें। गंभीर मामला हो तो ${CONTACT.supportEmail} पर उतनी जानकारी भेजें जितनी सुरक्षित तरीके से दे सकते हैं। तुरंत खतरा हो तो 112 पर कॉल करें।`
             ]

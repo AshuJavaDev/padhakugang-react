@@ -6,5 +6,6 @@ export const API_URL = (import.meta.env.VITE_API_URL ?? "http://localhost:8080")
 // Page Pacer (timed reading of a PDF) is its own page; it opens in a new tab so a student stays in the room.
 export const PAGE_PACER_URL = "https://ashujavadev.github.io/tools-lab/page-pacer/";
 
-// "Become a mentor" Google Form. Paste the form's link between the quotes; the link stays hidden while empty.
-export const MENTOR_FORM_URL = "";
+// Google Forms (in the padhakuganghq account). Shown on the About page.
+export const MENTOR_FORM_URL = "https://forms.gle/DhXSYy6wf7xff3jG8";
+export const FEEDBACK_FORM_URL = "https://forms.gle/8ZnE9jZsmso3Li857";
