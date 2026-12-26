@@ -46,6 +46,12 @@ const TEMPER = {
 
 const ROUTINE = ["Morning", "Afternoon", "Evening", "Night", "Varies"];
 
+const AGES = {
+  UNDER_18: "Under 18",
+  "18_19": "18 or 19",
+  "20_PLUS": "20 or older",
+};
+
 const GENDERS = {
   FEMALE: "Woman",
   MALE: "Man",
@@ -70,6 +76,7 @@ const initial = {
   name: "",
   roomId: "",
   stage: "",
+  ageGroup: "",
   gender: "",
   genderPref: "ANY",
   timeSlots: [],
@@ -216,6 +223,7 @@ function validate(data) {
     "name",
     "roomId",
     "stage",
+    "ageGroup",
     "gender",
     "level",
     "studyStyle",
@@ -286,8 +294,8 @@ function Intro({ lookup, setLookup, message, openCode, onStart }) {
           <li>Choose whom to request and check your code later.</li>
         </ol>
         <p>
-          Contact is shared according to your pair's privacy mode. For students
-          under 18, both people must say yes.
+          Students under 18 are matched only with other under-18s and with 18–19
+          year olds, and both people must say yes before contacts are shared.
         </p>
         <button type="button" onClick={onStart}>
           Start
@@ -429,6 +437,26 @@ function PartnerForm({
             {STAGES.filter((s) => room?.allowedStages.includes(s.id)).map((s) => (
               <option key={s.id} value={s.id}>
                 {s.label}
+              </option>
+            ))}
+          </select>
+        </Field>
+
+        <Field
+          id="sp-age"
+          label="Your age"
+          error={errors.ageGroup}
+          hint="Please answer truthfully. Under-18s are matched only with under-18s and 18–19 year olds."
+        >
+          <select
+            id="sp-age"
+            value={form.ageGroup}
+            onChange={(e) => setFormField("ageGroup", e.target.value)}
+          >
+            <option value="">Choose age</option>
+            {Object.entries(AGES).map(([value, label]) => (
+              <option key={value} value={value}>
+                {label}
               </option>
             ))}
           </select>
@@ -738,6 +766,9 @@ function ShortlistCard({
         <div>
           <h3>{person.name}</h3>
           <small>{person.stageLabel}</small>
+          {person.ageLabel && (
+            <span className="sp-static-chip">Age: {person.ageLabel}</span>
+          )}
         </div>
         <span className="sp-badge">{LABELS[person.label] || person.label}</span>
       </div>
@@ -816,6 +847,11 @@ function ChoseYouCard({ person, status, busy, code, mutate, openReport }) {
     <article className="sp-person">
       <h3>{person.name}</h3>
       <p>{person.stageLabel}</p>
+      {person.ageLabel && (
+        <p>
+          <strong>Age: {person.ageLabel}</strong>
+        </p>
+      )}
 
       {person.reasons?.length > 0 && (
         <p>Why shown: {person.reasons.join(" · ")}</p>
