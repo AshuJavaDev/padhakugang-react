@@ -119,6 +119,15 @@ body { margin: 0; }
 #root > .pg-footer { margin-top: auto; }
 #root :has(+ .pg-footer) { margin-bottom: 24px; }
 
+/* Mentor login: same card as the join form */
+.pg-login { margin-top: 32px; }
+.pg-login h1 { font-size: 26px; margin: 18px 0 6px; text-align: center; }
+.pg-login > p { color: var(--pg-muted); text-align: center; margin: 0 0 16px; }
+.pg-login label { display: block; margin: 12px 0 4px; }
+.pg-login button { width: 100%; min-height: 48px; margin-top: 18px; }
+.pg-login .pg-login-note { background: var(--pg-note); color: var(--pg-note-ink); border-radius: var(--pg-radius); padding: 10px 12px; margin: 12px 0 0; }
+.pg-login .pg-login-note.error { background: #fdecea; color: var(--pg-danger); }
+
 /* thumbs need room: nothing you tap is shorter than 40px on a phone */
 @media (max-width: 700px) {
   :where(button, select, input:not([type='checkbox'], [type='radio'], [type='range'])) { min-height: 40px; }

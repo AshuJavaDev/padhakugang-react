@@ -42,46 +42,30 @@ function AdminLogin() {
       saveAdminSession(data);
       navigate("/admin", { replace: true });
     } catch (err) {
-      setError("Cannot reach the server. Is the backend running?");
+      setError("Cannot reach PadhakuGang right now. Check your internet and try again.");
     } finally {
       setLoading(false);
     }
   }
 
   return (
-    <div style={{ maxWidth: 360, margin: "40px auto", padding: 20 }}>
-      <h2>Mentor Login</h2>
+    <main className="pg-join pg-login">
+      <h1>Mentor Login</h1>
+      <p>For PadhakuGang mentors. Students don't need a login: just join a room.</p>
+      {location.state?.expired && !error && (
+        <p className="pg-login-note" role="status">Your session has expired, please log in again.</p>
+      )}
       <form onSubmit={handleLogin}>
-        <div style={{ marginBottom: 12 }}>
-          <label>Username</label>
-          <br />
-          <input aria-label="Username"
-            value={username}
-            onChange={(e) => setUsername(e.target.value)}
-            autoComplete="username"
-            style={{ width: "100%" }}
-          />
-        </div>
-        <div style={{ marginBottom: 12 }}>
-          <label>Password</label>
-          <br />
-          <input aria-label="Password"
-            type="password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            autoComplete="current-password"
-            style={{ width: "100%" }}
-          />
-        </div>
-        {error && <p style={{ color: "red" }}>{error}</p>}
-        {location.state?.expired && !error && (
-        <p style={{ color: "#b26a00" }}>Your session has expired, please log in again.</p>
-        )}
-        <button type="submit" disabled={loading}>
-          {loading ? "Logging in..." : "Login"}
-        </button>
+        <label htmlFor="mentor-username">Username</label>
+        <input id="mentor-username" value={username} onChange={(e) => setUsername(e.target.value)}
+          autoComplete="username" autoCapitalize="none" spellCheck="false" />
+        <label htmlFor="mentor-password">Password</label>
+        <input id="mentor-password" type="password" value={password} onChange={(e) => setPassword(e.target.value)}
+          autoComplete="current-password" />
+        {error && <p className="pg-login-note error" role="alert">{error}</p>}
+        <button type="submit" disabled={loading}>{loading ? "Logging in..." : "Login"}</button>
       </form>
-    </div>
+    </main>
   );
 }
 
