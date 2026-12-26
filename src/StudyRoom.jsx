@@ -135,6 +135,10 @@ function StudyRoom() {
 
     const [remember, setRemember] = useState(true);   // #2b
     const [joinError, setJoinError] = useState("");   // #1: small red message instead of a popup
+    // optional WhatsApp number: kept apart from joinData, so it is never in JOIN, the room or this device's storage
+    const [phone, setPhone] = useState("");
+    const [phoneOk, setPhoneOk] = useState(false);
+    const takesPhone = ["dropper", "college", "graduate"].includes(joinData.stage);
     const [messages, setMessages] = useState([]);
     const [participants, setParticipants] = useState([]);
     const [messageInput, setMessageInput] = useState("");
@@ -217,6 +221,17 @@ function StudyRoom() {
         if (!joinData.agreed) {
             setJoinError("Please agree to the Terms and Conditions to join.");
             return;
+        }
+
+        if (takesPhone && phone.trim()) {
+            if (!/^(\+?91|0)?[6-9]\d{9}$/.test(phone.replace(/[\s()-]/g, ""))) {
+                setJoinError("Please enter a 10-digit mobile number, or leave that box empty.");
+                return;
+            }
+            if (!phoneOk) {
+                setJoinError("To give your number, tick the box below it. Or leave the number empty.");
+                return;
+            }
         }
 
         // #2b: save (or forget) the details on this device — everything except today's mood
@@ -425,6 +440,20 @@ function StudyRoom() {
             stompClient.deactivate();
         };
     }, [joined, joinData.room]);
+
+    // the number goes once per visit, after the room pass arrives
+    const phoneSent = useRef(false);
+    useEffect(() => {
+        if (!joined || !roomPass || phoneSent.current || !takesPhone || !phoneOk || !phone.trim()) return;
+        phoneSent.current = true;
+        fetch(`${API_URL}/api/rooms/${joinData.room}/contact`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json", ...passHeaders() },
+            body: JSON.stringify({ phone, adult: true, name: joinData.name, stage: joinData.stage, city: joinData.city }),
+        })
+            .then((res) => { if (!res.ok) phoneSent.current = false; })
+            .catch(() => { phoneSent.current = false; });   // tried again after a reconnect
+    }, [joined, roomPass]); // eslint-disable-line react-hooks/exhaustive-deps
 
     // pinned notices for this room: after joining, when the pass arrives, and when a mentor changes them
     useEffect(() => {
@@ -908,6 +937,23 @@ function StudyRoom() {
                         Not shown to others in the room.
                     </p>
                 </div>
+
+                {takesPhone && (
+                    <div style={{ marginTop: 12, fontSize: 13 }}>
+                        <label>
+                            WhatsApp number (optional)
+                            <input type="tel" inputMode="tel" autoComplete="tel-national" maxLength={16}
+                                value={phone} onChange={(e) => setPhone(e.target.value)} />
+                        </label>
+                        {phone.trim() && (
+                            <label style={{ display: "block", marginTop: 4 }}>
+                                <input type="checkbox" checked={phoneOk} onChange={(e) => setPhoneOk(e.target.checked)} />{" "}
+                                I am 18 or older. PadhakuGang may store my number.{" "}
+                                {React.createElement("a", { href: "/privacy", target: "_blank", rel: "noreferrer" }, "Privacy Policy")}
+                            </label>
+                        )}
+                    </div>
+                )}
 
                 {/* #1: required Terms and Conditions checkbox */}
                 <div style={{ marginTop: 12, fontSize: 13 }}>

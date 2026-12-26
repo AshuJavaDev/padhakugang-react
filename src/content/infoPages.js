@@ -255,9 +255,12 @@ export const PAGES = {
               "College name.",
               "City and state.",
               "Gender, used privately for study-partner matching.",
-              "Optional \"About You\" information."
+              "Optional \"About You\" information.",
+              "Optional WhatsApp number, only from students who say they are 18 or older and tick the consent box."
             ]
           },
+          { type: "paragraph", text: "About the WhatsApp number: we keep it with your name, room, class or stage and city to know our students. We will ask you before sending any message to it. It is not shown to other students or mentors, not used for outside advertising, and not sold or shared. You can ask us to delete it by writing to the Grievance Officer. It is deleted if you have not visited for two years." },
+          { type: "paragraph", text: "[REVIEW] Lawyer: confirm the consent wording for the WhatsApp number, the two-year retention and the way to withdraw." },
           { type: "subheading", text: "Your activity:" },
           {
             type: "list",
