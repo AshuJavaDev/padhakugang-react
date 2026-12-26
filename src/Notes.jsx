@@ -13,14 +13,15 @@ function Notes() {
     }, []);
 
     return (
-        <div>
-            <h2>Notes </h2>
+        <main className="pg-notes">
+            <h1>Notes</h1>
+            {notes.length === 0 && <p>No notes here yet.</p>}
             <ul>
                 {notes.map(note => (
-                    <li key ={note.id}>{note.title} - {note.examType}</li>
+                    <li key ={note.id}><strong>{note.title}</strong><span>{note.examType}</span></li>
                 ))}
             </ul>
-        </div>
+        </main>
     )
 }
 

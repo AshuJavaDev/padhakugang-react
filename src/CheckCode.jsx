@@ -101,7 +101,7 @@ function CheckCode() {
 
             {savedCodes.length > 0 && (
                 <div style={{ marginTop: 12, fontSize: 12 }}>
-                    <span style={{ color: "#888" }}>Your codes on this device: </span>
+                    <span style={{ color: "#51607d" }}>Your codes on this device: </span>
                     {savedCodes.map((c) => (
                         <button
                             key={c.code}
@@ -127,13 +127,13 @@ function CheckCode() {
                     style={{
                         marginTop: 20,
                         padding: 14,
-                        background: "#eef6ff",
-                        borderLeft: "4px solid #1F7AE0",
+                        background: "#eef3ff",
+                        borderLeft: "4px solid #1457e6",
                         borderRadius: 8,
                         textAlign: "left",
                     }}
                 >
-                    <p style={{ margin: 0, fontSize: 12, color: "#888" }}>
+                    <p style={{ margin: 0, fontSize: 12, color: "#51607d" }}>
                         {result.code} · Asked on {formatDate(result.askedAt)}
                     </p>
                     <p style={{ margin: "8px 0 0" }}>
@@ -158,7 +158,7 @@ function CheckCode() {
                                     style={{ marginTop: 8, padding: 10, background: "#ffffff", borderRadius: 6 }}
                                 >
                                     <p style={{ margin: 0, whiteSpace: "pre-line" }}>{a.answer}</p>
-                                    <p style={{ margin: "6px 0 0", fontSize: 12, color: "#888" }}>
+                                    <p style={{ margin: "6px 0 0", fontSize: 12, color: "#51607d" }}>
                                         Answered by {a.answeredBy} · {formatDate(a.answeredAt)}
                                     </p>
                                 </div>

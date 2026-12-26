@@ -16,7 +16,7 @@ import { useToast } from "./toast.jsx";
 
 const MOODS = [
     { id: "awesome", label: "Awesome", color: "#2ecc71" },
-    { id: "just-ok", label: "Just ok", color: "#3498db" },
+    { id: "just-ok", label: "Just ok", color: "#3469db" },
     { id: "ok-ok", label: "Ok ok", color: "#f1c40f" },
     { id: "very-sad", label: "Very sad", color: "#e74c3c" },
 ];
@@ -619,7 +619,7 @@ function StudyRoom() {
         ctx.fillRect(0, 0, 600, 370);
 
         // navy top band with brand name
-        ctx.fillStyle = "#0B1F3A";
+        ctx.fillStyle = "#0b1a3a";
         ctx.fillRect(0, 0, 600, 70);
         ctx.fillStyle = "#ffffff";
         ctx.font = "bold 28px Arial";
@@ -636,7 +636,7 @@ function StudyRoom() {
         ctx.fillStyle = "#555555";
         ctx.font = "16px Arial";
         ctx.fillText("Your code", 24, 110);
-        ctx.fillStyle = "#1F7AE0";
+        ctx.fillStyle = "#1457e6";
         ctx.font = "bold 44px Arial";
         ctx.fillText(question.statusCode, 24, 160);
 
@@ -674,14 +674,14 @@ function StudyRoom() {
         const checkStart = "Check your answer: ";
         ctx.fillText(checkStart, 24, 312);
         const checkStartWidth = ctx.measureText(checkStart).width;
-        ctx.fillStyle = "#1F7AE0";
+        ctx.fillStyle = "#1457e6";
         ctx.font = "bold 16px Arial";
         ctx.fillText("www.padhakugang.com", 24 + checkStartWidth, 312);
         const siteWidth = ctx.measureText("www.padhakugang.com").width;
         ctx.fillStyle = "#333333";
         ctx.font = "16px Arial";
         ctx.fillText(" > Check your code", 24 + checkStartWidth + siteWidth, 312);
-        ctx.fillStyle = "#888888";
+        ctx.fillStyle = "#51607d";
         ctx.font = "13px Arial";
         ctx.fillText(
             question.privateQuestion
@@ -727,7 +727,7 @@ function StudyRoom() {
     if (!joined) {
         const hasSavedProfile = readSavedProfile() !== null;   // #2b
         return (
-            <div style={{ maxWidth: 420, margin: "0 auto" }}>
+            <div className="pg-join">
                 {roomNotice && <RoomNotice notice={roomNotice} onClose={() => setRoomNotice(null)} />}
                 <h2>Join a Study Room</h2>
 
@@ -754,7 +754,7 @@ function StudyRoom() {
                         ))}
                     </select>
                     {joinData.room && (
-                        <p style={{ fontSize: 11, color: "#888", margin: "2px 0 0" }}>
+                        <p style={{ fontSize: 11, color: "#51607d", margin: "2px 0 0" }}>
                             👥 Open to: {openToText(joinData.room)}
                         </p>
                     )}
@@ -778,24 +778,19 @@ function StudyRoom() {
 
                 <div style={{ marginTop: 10 }}>
                     <label>Mood today: </label>
+                    <div className="pg-moods">
                     {MOODS.map((m) => (
                         <button
                             key={m.id}
                             type="button"
                             onClick={() => updateField("mood", m.id)}
-                            style={{
-                                marginRight: 6,
-                                border:
-                                    joinData.mood === m.id
-                                        ? "2px solid black"
-                                        : "1px solid #ccc",
-                                background: m.color,
-                                color: "white",
-                            }}
+                            aria-pressed={joinData.mood === m.id}
+                            style={{ borderBottom: `4px solid ${m.color}` }}
                         >
                             {m.label}
                         </button>
                     ))}
+                    </div>
                 </div>
 
                 <div style={{ marginTop: 10 }}>
@@ -871,7 +866,7 @@ function StudyRoom() {
                             </option>
                         ))}
                     </select>
-                    <p style={{ fontSize: 11, color: "#888", margin: "2px 0 0" }}>
+                    <p style={{ fontSize: 11, color: "#51607d", margin: "2px 0 0" }}>
                         Not shown to others in the room.
                     </p>
                 </div>
@@ -909,7 +904,7 @@ function StudyRoom() {
                             <button
                                 type="button"
                                 onClick={clearSavedProfile}
-                                style={{ marginTop: 4, fontSize: 11, border: "none", background: "transparent", color: "#1F7AE0", cursor: "pointer", textDecoration: "underline" }}
+                                style={{ marginTop: 4, fontSize: 11, border: "none", background: "transparent", color: "#1457e6", cursor: "pointer", textDecoration: "underline" }}
                             >
                                 Not you? Clear saved details
                             </button>
@@ -1032,7 +1027,7 @@ function StudyRoom() {
                                 padding: "8px 4px",
                                 border: "none",
                                 borderBottom:
-                                    activeTab === tab.id ? "3px solid #1F7AE0" : "3px solid #ddd",
+                                    activeTab === tab.id ? "3px solid #1457e6" : "3px solid #ddd",
                                 background: "transparent",
                                 fontWeight: activeTab === tab.id ? "bold" : "normal",
                                 cursor: "pointer",
@@ -1087,8 +1082,8 @@ function StudyRoom() {
                                             style={{
                                                 margin: "6px 0",
                                                 padding: "6px 10px",
-                                                background: "#eef6ff",
-                                                borderLeft: "4px solid #1F7AE0",
+                                                background: "#eef3ff",
+                                                borderLeft: "4px solid #1457e6",
                                                 borderRadius: 6,
                                                 textAlign: "left",
                                             }}
@@ -1097,7 +1092,7 @@ function StudyRoom() {
                                             <span
                                                 style={{
                                                     fontSize: 11,
-                                                    background: "#1F7AE0",
+                                                    background: "#1457e6",
                                                     color: "#fff",
                                                     borderRadius: 8,
                                                     padding: "1px 6px",
@@ -1144,27 +1139,28 @@ function StudyRoom() {
                             accept="image/png,image/jpeg,application/pdf"
                             onChange={handleFileChange}
                         />
-                        <button
-                            onClick={handleAttachClick}
-                            disabled={uploading || !connected}
-                            aria-label="Attach image or PDF"
-                            style={{ marginRight: 6 }}
-                            title="Attach image or PDF"
-                        >
-                            📎
-                        </button>
-                        <input
-                            type="text"
-                            placeholder="Type a message"
-                            value={messageInput}
-                            onChange={(e) => setMessageInput(e.target.value)}
-                            onKeyDown={(e) => {
-                                // Enter sends; while a Hindi keyboard is still composing a word, Enter only picks the word
-                                if (e.key === "Enter" && !e.nativeEvent.isComposing) handleSend();
-                            }}
-                        />
-                        <button onClick={handleSend} disabled={!connected}>Send</button>
-                        {uploading && <p style={{ fontSize: 12, color: "#888" }}>Uploading...</p>}
+                        <div className="pg-composer">
+                            <button
+                                onClick={handleAttachClick}
+                                disabled={uploading || !connected}
+                                aria-label="Attach image or PDF"
+                                title="Attach image or PDF"
+                            >
+                                📎
+                            </button>
+                            <input
+                                type="text"
+                                placeholder="Type a message"
+                                value={messageInput}
+                                onChange={(e) => setMessageInput(e.target.value)}
+                                onKeyDown={(e) => {
+                                    // Enter sends; while a Hindi keyboard is still composing a word, Enter only picks the word
+                                    if (e.key === "Enter" && !e.nativeEvent.isComposing) handleSend();
+                                }}
+                            />
+                            <button onClick={handleSend} disabled={!connected}>Send</button>
+                        </div>
+                        {uploading && <p style={{ fontSize: 12, color: "#51607d" }}>Uploading...</p>}
                     </div>
                 )}
 
@@ -1194,7 +1190,7 @@ function StudyRoom() {
                             </button>
 
                             {myQuestion && (
-                                <div style={{ marginTop: 10, padding: 10, background: "#eef6ff", borderRadius: 6 }}>
+                                <div style={{ marginTop: 10, padding: 10, background: "#eef3ff", borderRadius: 6 }}>
                                     <p style={{ margin: 0 }}>✅ Question sent!</p>
                                     <p style={{ margin: "4px 0", fontSize: 18 }}>
                                         <strong>Your code: {myQuestion.statusCode}</strong>
@@ -1218,7 +1214,7 @@ function StudyRoom() {
 
                         <h4 style={{ margin: "16px 0 8px" }}>Mentor answers</h4>
                         {mentorAnswers.length === 0 && (
-                            <p style={{ fontSize: 13, color: "#888" }}>
+                            <p style={{ fontSize: 13, color: "#51607d" }}>
                                 No answers yet. Ask the first question!
                             </p>
                         )}
@@ -1230,8 +1226,8 @@ function StudyRoom() {
                                 style={{
                                     margin: "10px 0",
                                     padding: 10,
-                                    background: "#eef6ff",
-                                    borderLeft: "4px solid #1F7AE0",
+                                    background: "#eef3ff",
+                                    borderLeft: "4px solid #1457e6",
                                     borderRadius: 6,
                                     textAlign: "left",
                                 }}
@@ -1246,7 +1242,7 @@ function StudyRoom() {
                                     >
                                         <strong>🎓 Mentor · {a.answeredBy}</strong>
                                         <p style={{ margin: "4px 0 0", whiteSpace: "pre-line" }}>{a.answer}</p>
-                                        <p style={{ margin: "4px 0 0", fontSize: 11, color: "#888" }}>
+                                        <p style={{ margin: "4px 0 0", fontSize: 11, color: "#51607d" }}>
                                             {new Date(a.answeredAt).toLocaleString("en-IN", {
                                                 day: "numeric",
                                                 month: "short",
@@ -1352,7 +1348,7 @@ function StudyRoom() {
                                 </p>
                             )}
                             {p.lookingFor && (
-                                <p style={{ fontSize: 12, margin: "2px 0", color: "#3498db" }}>
+                                <p style={{ fontSize: 12, margin: "2px 0", color: "#3469db" }}>
                                     🎯 {p.lookingFor}
                                 </p>
                             )}

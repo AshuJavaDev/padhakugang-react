@@ -272,7 +272,7 @@ export function DmPanel({ dm, room, myName, myGender }) {
                                     display: "inline-block",
                                     padding: "4px 10px",
                                     borderRadius: 10,
-                                    background: m.from === myName ? "#dbeafe" : "#f1f1f1",
+                                    background: m.from === myName ? "#dbe6fe" : "#f1f1f1",
                                     whiteSpace: "pre-line",
                                 }}
                             >
@@ -316,7 +316,7 @@ export function DmPanel({ dm, room, myName, myGender }) {
     return (
         <div style={{ textAlign: "left" }}>
             {dm.notice && (
-                <div style={{ ...box, background: "#eef6ff", display: "flex", justifyContent: "space-between" }}>
+                <div style={{ ...box, background: "#eef3ff", display: "flex", justifyContent: "space-between" }}>
                     <span style={{ fontSize: 13 }}>{dm.notice}</span>
                     <button onClick={dm.clearNotice} style={{ border: "none", background: "transparent", cursor: "pointer" }}>✕</button>
                 </div>
@@ -324,7 +324,7 @@ export function DmPanel({ dm, room, myName, myGender }) {
 
             {/* Approach Gate: answer the other student's questions before the request goes */}
             {dm.gatePrompt && (
-                <div style={{ ...box, borderColor: "#1F7AE0" }}>
+                <div style={{ ...box, borderColor: "#1457e6" }}>
                     <strong>✍️ {titledName(room, dm.gatePrompt.to)} asks a few questions first</strong>
                     <p style={{ ...small, marginTop: 4 }}>Answer all {dm.gatePrompt.questions.length} to send your request.</p>
                     {dm.gatePrompt.questions.map((q, i) => (
@@ -332,7 +332,7 @@ export function DmPanel({ dm, room, myName, myGender }) {
                             <p style={{ margin: "0 0 2px", fontSize: 13 }}>
                                 <strong>Q{i + 1}.</strong> {q.text}
                             </p>
-                            <p style={{ ...small, fontSize: 11, color: "#1F7AE0" }}>
+                            <p style={{ ...small, fontSize: 11, color: "#1457e6" }}>
                                 {q.type === "MCQ" ? "👉 Choose one option" : "👉 Write your answer below"}
                             </p>
                             {q.type === "MCQ" ? (
@@ -381,7 +381,7 @@ export function DmPanel({ dm, room, myName, myGender }) {
                         {r.subject && <p style={small}>📖 Studying: {r.subject}</p>}
                         {r.bio && <p style={{ ...small, fontStyle: "italic" }}>"{r.bio}"</p>}
                         {r.answers && r.answers.map((qa, i) => (
-                            <div key={i} style={{ marginTop: 6, padding: 6, background: "#eef6ff", borderRadius: 6, fontSize: 12 }}>
+                            <div key={i} style={{ marginTop: 6, padding: 6, background: "#eef3ff", borderRadius: 6, fontSize: 12 }}>
                                 <div style={{ color: "#555" }}>{qa.question}</div>
                                 <div><strong>{qa.answer}</strong></div>
                             </div>
@@ -418,7 +418,7 @@ export function DmPanel({ dm, room, myName, myGender }) {
                             {last && <span style={{ fontSize: 12, color: "#666" }}> · {last.text.slice(0, 30)}</span>}
                         </span>
                         <span style={{ fontSize: 12 }}>
-                            {c.closed ? <span style={{ color: "#999" }}>ended</span>
+                            {c.closed ? <span style={{ color: "#51607d" }}>ended</span>
                                 : c.unread > 0 ? <span style={{ color: "#e74c3c" }}>{c.unread} new</span> : ""}
                         </span>
                     </div>

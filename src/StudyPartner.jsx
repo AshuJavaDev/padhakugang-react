@@ -181,16 +181,16 @@ function makeSlip(code) {
   canvas.height = 370;
 
   const ctx = canvas.getContext("2d");
-  ctx.fillStyle = "#f9f5ff";
+  ctx.fillStyle = "#f5f8ff";
   ctx.fillRect(0, 0, 600, 370);
-  ctx.strokeStyle = "#8900ff";
+  ctx.strokeStyle = "#1457e6";
   ctx.lineWidth = 7;
   ctx.strokeRect(12, 12, 576, 346);
   ctx.textAlign = "center";
-  ctx.fillStyle = "#8900ff";
+  ctx.fillStyle = "#1457e6";
   ctx.font = "bold 37px Arial";
   ctx.fillText("PadhakuGang", 300, 80);
-  ctx.fillStyle = "#25243a";
+  ctx.fillStyle = "#242b3a";
   ctx.font = "26px Arial";
   ctx.fillText("Study Partner", 300, 132);
   ctx.font = "bold 52px monospace";

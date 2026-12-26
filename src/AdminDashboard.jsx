@@ -10,12 +10,12 @@ import MentorSwitches from "./MentorSwitches.jsx";
 import { useToast } from "./toast.jsx";
 
 
-const NAVY = "#0B1F3A";
-const BLUE = "#1F7AE0";
+const NAVY = "#0b1a3a";
+const BLUE = "#1457e6";
 
 const card = {
   background: "#fff",
-  border: "1px solid #e3e8ef",
+  border: "1px solid #e3e7ef",
   borderRadius: 10,
   padding: 14,
   marginBottom: 12,
@@ -55,13 +55,13 @@ const textBox = {
   boxSizing: "border-box",
   padding: 8,
   borderRadius: 6,
-  border: "1px solid #ccd",
+  border: "1px solid #ccd1dd",
   marginTop: 8,
 };
 
 const smallBtn = {
   marginLeft: 6,
-  border: "1px solid #ccd",
+  border: "1px solid #ccd1dd",
   background: "#fff",
   borderRadius: 6,
   padding: "1px 6px",
@@ -482,11 +482,11 @@ function AdminDashboard() {
       {tab === "pending" && (
         <div>
           {pending.length === 0 && (
-            <p style={{ color: "#888" }}>🎉 No pending questions in this room.</p>
+            <p style={{ color: "#51607d" }}>🎉 No pending questions in this room.</p>
           )}
           {pending.map((q) => (
             <div key={q.id} style={card}>
-              <div style={{ fontSize: 12, color: "#888" }}>
+              <div style={{ fontSize: 12, color: "#51607d" }}>
                 {q.studentName} · {formatTime(q.createdAt)}
                 {q.privateQuestion && <span style={badge}>🔒 Private</span>}
               </div>
@@ -511,13 +511,13 @@ function AdminDashboard() {
       {tab === "answered" && (
         <div>
           {groups.length === 0 && (
-            <p style={{ color: "#888" }}>No answered questions in this room yet.</p>
+            <p style={{ color: "#51607d" }}>No answered questions in this room yet.</p>
           )}
           {groups.map((g) => {
             const iAnswered = g.answers.some((a) => a.answeredBy === session.username);
             return (
               <div key={g.rootId} style={card}>
-                <div style={{ fontSize: 12, color: "#888" }}>
+                <div style={{ fontSize: 12, color: "#51607d" }}>
                   {g.question.studentName} · asked {formatTime(g.question.createdAt)}
                   {g.question.privateQuestion && <span style={badge}>🔒 Private</span>}
                 </div>
@@ -527,7 +527,7 @@ function AdminDashboard() {
                   <div
                     key={a.id}
                     style={{
-                      background: "#f4f8fd",
+                      background: "#f4f7fd",
                       borderLeft: `3px solid ${BLUE}`,
                       borderRadius: 6,
                       padding: "8px 10px",
@@ -593,7 +593,7 @@ function AdminDashboard() {
             </div>
 
             {chatMessages.length === 0 && (
-              <p style={{ color: "#888" }}>No messages yet in this room.</p>
+              <p style={{ color: "#51607d" }}>No messages yet in this room.</p>
             )}
 
                        {chatMessages.map((msg, index) => {
@@ -604,7 +604,7 @@ function AdminDashboard() {
                   style={{
                     padding: "4px 6px",
                     borderBottom: "1px solid #f0f0f0",
-                    background: fromMentor ? "#eef6ff" : "transparent",
+                    background: fromMentor ? "#eef3ff" : "transparent",
                     borderLeft: fromMentor ? `3px solid ${BLUE}` : "3px solid transparent",
                   }}
                 >
@@ -694,14 +694,14 @@ function AdminDashboard() {
                   <div style={{ color: "#555" }}>"{u.messageContent}"</div>
                 </div>
               ))}
-              <div style={{ fontSize: 11, color: "#888", marginTop: 6 }}>
+              <div style={{ fontSize: 11, color: "#51607d", marginTop: 6 }}>
                 To act, pick that room above and use its list below.
               </div>
             </div>
           )}
 
           {radarGroups.length === 0 && (
-            <p style={{ color: "#888" }}>✅ No one is on radar in this room.</p>
+            <p style={{ color: "#51607d" }}>✅ No one is on radar in this room.</p>
           )}
 
           {radarGroups.map((g) => (
@@ -718,7 +718,7 @@ function AdminDashboard() {
                   key={rep.id}
                   style={{ background: "#fafafa", borderLeft: "3px solid #e57373", borderRadius: 6, padding: "6px 8px", marginTop: 6, fontSize: 13 }}
                 >
-                  <div style={{ fontSize: 11, color: "#888" }}>
+                  <div style={{ fontSize: 11, color: "#51607d" }}>
                     {rep.kind === "DM" ? "✉️ Private chat · " : ""}
                     {REASON_LABEL[rep.reason]} · {formatTime(rep.createdAt)}
                   </div>

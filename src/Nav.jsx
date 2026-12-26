@@ -1,19 +1,14 @@
-import {Link, useLocation} from 'react-router-dom'
-import {useContext} from 'react'
-import {UserContext} from './UserContext.jsx'
+import {NavLink} from 'react-router-dom'
 
+// The old "Logged in as: guest" line is gone: students have no login, and mentors see their name on the dashboard.
 function Nav() {
-    const {nickname} = useContext(UserContext);
-    // the mentor dashboard shows its own "Logged in as", so "guest" there is wrong
-    const onAdminPage = useLocation().pathname.startsWith('/admin');
     return (
-        <nav style={{ display: "flex", gap: 16, justifyContent: "center", flexWrap: "wrap", padding: "8px 0" }}>
-            <Link to="/">Home</Link>
-            <Link to="/studyroom">Study Room</Link>
-            <Link to="/notes">Notes</Link>
-            <Link to="/tribute">Tribute</Link>
-            <Link to="/check">🔑 Check your code</Link>
-            {!onAdminPage && <span>Logged in as: {nickname}</span>}
+        <nav className="pg-nav" aria-label="Main">
+            <NavLink to="/" end>Home</NavLink>
+            <NavLink to="/studyroom">Study Room</NavLink>
+            <NavLink to="/notes">Notes</NavLink>
+            <NavLink to="/tribute">Tribute</NavLink>
+            <NavLink to="/check">🔑 Check your code</NavLink>
         </nav>
     )
 }

@@ -18,7 +18,7 @@
   font: inherit; font-size: 15px; font-weight: 700; cursor: pointer;
 }
 .pg-notice-ok:hover { background: #b71c1c; }
-.pg-notice-ok:focus-visible { outline: 3px solid #1f7ae0; outline-offset: 3px; }
+.pg-notice-ok:focus-visible { outline: 3px solid #1457e6; outline-offset: 3px; }
 
 /* connection line */
 .pg-connection {

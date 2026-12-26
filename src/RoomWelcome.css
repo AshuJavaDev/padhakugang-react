@@ -3,8 +3,8 @@
 
 .pg-welcome {
   width: 100%; min-width: 0; margin: 0 0 14px; padding: 14px;
-  border: 1px solid #e7d8fa; border-radius: 14px;
-  background: #f7f0ff; color: #20243a; font-family: inherit;
+  border: 1px solid #d8e3fa; border-radius: 14px;
+  background: #f0f5ff; color: #20283a; font-family: inherit;
   overflow-wrap: anywhere; text-align: left;
 }
 .pg-welcome__top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
@@ -12,16 +12,16 @@
 .pg-welcome__close {
   flex: 0 0 36px; width: 36px; height: 36px; margin: -6px -6px 0 0;
   display: grid; place-items: center; background: transparent; border: 0;
-  border-radius: 8px; color: #596074; font: inherit; font-size: 18px; cursor: pointer;
+  border-radius: 8px; color: #596274; font: inherit; font-size: 18px; cursor: pointer;
 }
-.pg-welcome__close:hover { background: #ebdcff; }
-.pg-welcome__close:focus-visible { outline: 3px solid #8900ff; outline-offset: 2px; }
+.pg-welcome__close:hover { background: #dce7ff; }
+.pg-welcome__close:focus-visible { outline: 3px solid #1457e6; outline-offset: 2px; }
 .pg-welcome__line { margin: 0 0 10px; font-size: 13px; line-height: 1.6; }
 .pg-welcome__prompts { display: flex; flex-wrap: wrap; gap: 7px; }
 .pg-welcome__chip {
   display: inline-block; max-width: 100%; padding: 7px 9px;
-  border: 1px solid #e1d4f2; border-radius: 9px; background: #fff;
-  color: #5b347f; font-size: 12px; line-height: 1.4;
+  border: 1px solid #d4ddf2; border-radius: 9px; background: #fff;
+  color: #344c7f; font-size: 12px; line-height: 1.4;
   cursor: default; overflow-wrap: anywhere;
 }
 @media (max-width: 360px) { .pg-welcome { padding: 12px; } }

@@ -1,10 +1,10 @@
 .pg-tribute {
-  --pg-purple: #8900ff;
-  --pg-blue: #1f7ae0;
-  --pg-ink: #20243a;
-  --pg-muted: #68728a;
-  --pg-border: #e7e9f0;
-  --pg-soft: #f7f0ff;
+  --pg-purple: #1457e6;
+  --pg-blue: #1457e6;
+  --pg-ink: #20283a;
+  --pg-muted: #68738a;
+  --pg-border: #e7eaf0;
+  --pg-soft: #f0f5ff;
   width: 100%;
   max-width: 900px;
   margin: 0 auto;
@@ -36,9 +36,9 @@
 
 .pg-tribute-header {
   padding: 30px 18px 32px;
-  border: 1px solid #e9def8;
+  border: 1px solid #dee6f8;
   border-radius: 22px;
-  background: linear-gradient(145deg, #faf6ff 0%, #f2f7ff 100%);
+  background: linear-gradient(145deg, #f6f9ff 0%, #f2f6ff 100%);
   text-align: center;
 }
 
@@ -46,8 +46,8 @@
   display: inline-block;
   padding: 7px 13px;
   border-radius: 999px;
-  background: #efe0ff;
-  color: #6e00ca;
+  background: #e0eaff;
+  color: #204caa;
   font-size: 12px;
   font-weight: 750;
 }
@@ -64,7 +64,7 @@
 .pg-tribute-header p {
   max-width: 590px;
   margin: 0 auto;
-  color: #5f6680;
+  color: #5f6980;
   font-size: 14px;
   line-height: 1.65;
 }
@@ -121,10 +121,10 @@
   flex: none;
   width: 72px;
   height: 72px;
-  border: 1px solid #ececf3;
+  border: 1px solid #eceef3;
   border-radius: 14px;
   object-fit: cover;
-  background: #f5f5f8;
+  background: #f5f6f8;
 }
 
 .pg-tribute-companion-copy {
@@ -173,12 +173,12 @@
 
 .pg-tribute-pagination button {
   padding: 10px 14px;
-  background: #f3ecfb;
-  color: #6500b9;
+  background: #ecf1fb;
+  color: #1e459b;
 }
 
 .pg-tribute-pagination button:hover:not(:disabled) {
-  background: #eadcf9;
+  background: #dce5f9;
 }
 
 .pg-tribute button:disabled {
@@ -204,7 +204,7 @@
 
 .pg-tribute-remember p {
   margin: 0;
-  color: #526078;
+  color: #525e78;
   font-size: 13px;
   line-height: 1.5;
 }
@@ -214,11 +214,11 @@
   padding: 11px 18px;
   background: var(--pg-purple);
   color: #fff;
-  box-shadow: 0 5px 16px rgba(137, 0, 255, 0.16);
+  box-shadow: 0 5px 16px rgba(20, 87, 230, 0.16);
 }
 
 .pg-tribute-primary:hover:not(:disabled) {
-  background: #7500d9;
+  background: #0045d9;
 }
 
 .pg-tribute-primary:active:not(:disabled) {
@@ -298,8 +298,8 @@
 
 .pg-tribute-field input:focus,
 .pg-tribute-field textarea:focus {
-  border-color: #b985e5;
-  box-shadow: 0 0 0 3px rgba(137, 0, 255, 0.08);
+  border-color: #85a3e5;
+  box-shadow: 0 0 0 3px rgba(20, 87, 230, 0.08);
 }
 
 .pg-tribute-submit {
@@ -385,7 +385,7 @@
 
 .pg-tribute-message-card > p {
   margin: 0;
-  color: #4c556c;
+  color: #4c566c;
   font-size: 13px;
   line-height: 1.65;
   white-space: pre-wrap;

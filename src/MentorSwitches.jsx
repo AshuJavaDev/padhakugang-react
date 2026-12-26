@@ -46,7 +46,7 @@ export default function MentorSwitches({ onExpired }) {
     setBusyId(null);
   }
 
-  if (loading) return <p style={{ color: "#888" }}>Loading mentors…</p>;
+  if (loading) return <p style={{ color: "#51607d" }}>Loading mentors…</p>;
 
   return (
     <div>
@@ -59,15 +59,15 @@ export default function MentorSwitches({ onExpired }) {
           {error}
         </div>
       )}
-      {mentors.length === 0 && <p style={{ color: "#888" }}>No mentors yet.</p>}
+      {mentors.length === 0 && <p style={{ color: "#51607d" }}>No mentors yet.</p>}
       {mentors.map((m) => (
         <div key={m.id} style={{ border: "1px solid #ddd", borderRadius: 10, padding: "10px 12px", marginBottom: 10, opacity: m.active ? 1 : 0.55, textAlign: "left" }}>
           <div style={{ marginBottom: 6 }}>
             <strong>{m.displayName || m.username}</strong>{" "}
-            <span style={{ fontSize: 12, color: "#888" }}>
+            <span style={{ fontSize: 12, color: "#51607d" }}>
               ({m.username}){!m.active && " · switched off"}
             </span>
-            <div style={{ fontSize: 12, color: "#888" }}>
+            <div style={{ fontSize: 12, color: "#51607d" }}>
               Rooms: {(m.assignedRooms || []).map((r) => roomLabel(r)).join(", ") || "none"}
             </div>
           </div>
