@@ -12,8 +12,9 @@ header h1 span{color:#9fd0ff}
 header p{margin:4px 0 0;font-size:14px;opacity:.92}
 .wrap{max-width:820px;margin:0 auto;padding:0 12px}
 .bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0 8px;border-bottom:1px solid var(--line)}
-.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}
-.chip{flex:0 0 auto;border:1.5px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:6px 12px;font-size:13px;cursor:pointer;font-weight:600}
+.chips{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:12px 0 2px}
+.chead{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:8px}.chead b{font-size:16px}.csub{grid-column:1/-1;font-size:13px;font-weight:700;color:var(--main);line-height:1.2;margin-top:4px}
+.chip{position:relative;display:flex;align-items:center;gap:8px;min-width:0;min-height:46px;text-align:left;border:1.5px solid var(--line);background:#fff;color:var(--ink);border-radius:10px;padding:4px 8px;font:inherit;font-size:13.5px;line-height:1.2;cursor:pointer;font-weight:600}.chip .cno{flex:0 0 24px;height:24px;border-radius:6px;background:var(--cc,var(--main));color:#fff;font-size:12.5px;font-weight:700;display:flex;align-items:center;justify-content:center}.chip .cnm{flex:1;min-width:0;overflow-wrap:break-word}.chip .clk{position:absolute;right:4px;top:3px;font-size:10px;line-height:1}.chip.all{min-height:38px;padding:4px 14px}.chip.on .cno{background:rgba(255,255,255,.25)}
 .chip.on{background:var(--cc,var(--main));border-color:var(--cc,var(--main));color:#fff}
 .tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:4px}
 .btn{border:0;background:var(--main);color:#fff;border-radius:10px;padding:8px 13px;font-size:13px;font-weight:700;cursor:pointer}
@@ -55,7 +56,7 @@ u{text-decoration:none;font-weight:700;color:var(--main)}
 .how .go{width:100%;padding:11px;font-size:14px}
 .helpbtn{margin-left:0}
 
-.chip.locked{background:#f1f3f8;color:#6b7590;border-style:dashed}
+.chip.locked .cnm{padding-right:10px}.chip.locked{background:#f1f3f8;color:#4a5570;border-style:dashed}
 .accbar{display:none;align-items:center;gap:10px;justify-content:space-between;flex-wrap:wrap;margin:10px 0 0;padding:9px 12px;border-radius:10px;font-size:13.5px;background:#eef3fc;border:1px solid var(--line)}
 .accbar.ok{background:#e6f6ec;border-color:#bfe3cc;color:#14532d}
 .accbar.warn{background:#fff1e0;border-color:#f3cf9b;color:#7a4b00}
@@ -97,10 +98,17 @@ u{text-decoration:none;font-weight:700;color:var(--main)}
 @media print{.homebtn{display:none}}
 /* fingers: every link and button is easy to tap on a phone */
 @media(pointer:coarse){.btn,.chip{min-height:38px}.blank{min-height:34px;padding-top:2px;padding-bottom:2px}.accbar .btn{min-height:38px}.tog{min-height:38px}.tog input{width:20px;height:20px}.lostline button{padding:9px 0}.olink{padding:9px 0;margin:2px 0}.olinkbtn{padding:11px 4px}.oclose{width:38px;height:38px}.tools{gap:6px 8px}#ckbar .btn,#ckbar .no{min-height:38px}}
+.toc{background:#fff;border:1.5px solid var(--line);border-radius:12px;margin:10px 0}.toc summary{cursor:pointer;font-weight:700;padding:12px 14px;min-height:44px}
+.tsub{font-weight:700;color:var(--main);padding:10px 14px 4px}.trow{display:flex;gap:10px;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:10px 14px;cursor:pointer;font:inherit;color:var(--ink)}
+.trow:hover,.trow:focus-visible{background:#f3f6fc}.tn{flex:0 0 28px;height:28px;border-radius:7px;background:var(--cc);color:#fff;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center}
+@media(max-width:640px){header{padding:10px 0 10px}header h1{font-size:18px;line-height:1.3}header p{font-size:13px;line-height:1.4;margin-top:2px}.homebtn{min-height:36px;font-size:14px;margin-bottom:6px}.chips{grid-template-columns:1fr 1fr;padding-top:8px}.toc{margin:8px 0}}
+.tm b{display:block;font-size:15px}.tt{display:block;font-size:13px;line-height:1.45;color:#4a5878}.topics{font-size:13px;line-height:1.5;color:#4a5878;margin:0 0 10px}
 </style></head><body>
 <header><div class="wrap"><a class="homebtn" href="https://hub.padhakugang.com/">&larr; Home</a><h1><span>Padhaku</span>Gang &middot; General Science PYQ Facts</h1>
 <p>Tap (phone) or click (computer) a blank to see the answer. Do it again to hide it.</p></div></header>
 <div class="wrap">
+<div class="chips" id="chips"></div>
+<details class="toc" id="toc"><summary>See the topics in each chapter</summary><div id="tocList"></div></details>
 <div class="how" id="how">
  <h2>How to practise with this page</h2>
  <p class="sub">Every card is one fact from the book with one missing word. Works on phone, tablet and computer. Takes 10 seconds to learn.<span class="hi">&#2361;&#2352; &#2325;&#2366;&#2352;&#2381;&#2337; &#2350;&#2375;&#2306; &#2319;&#2325; &#2347;&#2376;&#2325;&#2381;&#2335; &#2361;&#2376; &#2324;&#2352; &#2319;&#2325; &#2358;&#2348;&#2381;&#2342; &#2326;&#2366;&#2354;&#2368; &#2361;&#2376;&#2404;</span></p>
@@ -113,7 +121,7 @@ u{text-decoration:none;font-weight:700;color:var(--main)}
   <div class="q" id="demoQ">The SI unit of force is the <button type="button" class="blank" id="demoB" style="--cc:#1f5fbf">newton</button>.</div>
   <div class="res" id="demoRes">Now try it: tap (phone) or click (computer) the dotted blank above.</div></div>
  <ul class="tips">
-  <li><b>Chapter buttons</b> (top row) - practise one chapter at a time. Chapters 1 to 3 are free; the rest unlock for ₹51 (3 months).</li>
+  <li><b>Chapter buttons</b> (top of the page) - Physics is 1 to 4, Chemistry 5 to 7, Biology 8 to 12, Space and technology 13 and 14. Open "See the topics in each chapter" to see what is in each one. Practise one chapter at a time. Chapters 1 to 3 are free; the rest unlock for ₹51 (3 months).</li>
   <li><b>Top 10 only</b> - the same 10 blanks printed after each chapter in the book.</li>
   <li><b>Shuffle</b> - mixes the order so you don't memorise the position.</li>
   <li><b>Reveal all / Hide all</b> - quick check, or reset the whole list.</li>
@@ -121,9 +129,9 @@ u{text-decoration:none;font-weight:700;color:var(--main)}
  <button class="btn go" id="gotit">Got it - start practising</button>
 </div>
 <div class="bar">
- <div class="chips" id="chips"></div>
  <div class="tools">
-  <button class="btn" id="revealAll">Reveal all</button>
+  <button class="btn chaps" id="toChaps">&#9776; Chapters</button>
+  <button class="btn alt" id="revealAll">Reveal all</button>
   <button class="btn alt" id="hideAll">Hide all</button>
   <button class="btn alt" id="shuf">Shuffle</button>
   <button class="btn alt" id="askBtn" style="display:none">Ask a doubt</button>
@@ -134,6 +142,7 @@ u{text-decoration:none;font-weight:700;color:var(--main)}
 <div class="accbar" id="accbar"></div>
 <div class="lostline" id="lost"></div>
 <div class="hint" id="hint"></div>
+<div class="topics" id="topics" style="display:none"></div>
 <div id="list"></div>
 <div class="foot">Already Asked in Exams &middot; Important for BPSC | BPSC TRE | Bihar Police | Daroga | BSSC | UPPCS | SSC | Railway and other competitive exams<br>hub.padhakugang.com &middot; padhakugang.com</div>
 </div>
@@ -146,6 +155,8 @@ var QRIMG="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAYgAAAGIAQAAAABzOEqLAAA
 var PRODUCT="science_facts",PRICE=51,FREE=3,WA_NUM="918448655530",API="https://script.google.com/macros/s/AKfycbzcfB9TYH9VLtxQylf03_P6uWwPK7Z2YewbugbXFxGN8d8ucmnqPc-78ldhOE43cQjS/exec";
 var UPI="upi://pay?pa=8448655530@ptyes&pn=Ashutosh%20Narayan&am=51&cu=INR&tn=General%20Science%20PYQ%20Facts";
 var COL=["#1f5fbf","#c0392b","#d98200","#1a8a5a","#7b3fb8","#0d8aa8","#b8397a","#4a6b1f","#2d7a3a","#c4562a","#8a5a14","#3a5fa8","#5a3fa8","#1f7a7a"];
+/* chapter names and topics shown to students. Change a name here only: it also covers the old names stored in the Sheet's Cards tab */
+var CHAPTERS=[{"c":1,"s":"Physics","n":"Units and Measurement","t":"Physical quantities, SI units, scalars and vectors, temperature scales, measuring instruments, least count"},{"c":2,"s":"Physics","n":"Motion, Force and Energy","t":"Speed and acceleration, Newton's laws, momentum, work, energy and power, friction, gravitation, pressure and floating, muscles and joints"},{"c":3,"s":"Physics","n":"Heat, Sound and Light","t":"Heat transfer, change of state, sound waves, speed of sound, the ear, mirrors, lenses, prism and rainbow, the eye and its defects"},{"c":4,"s":"Physics","n":"Electricity and Magnetism","t":"Charge and current, Ohm's law, resistance, electric power, magnets, induction, motor and dynamo, semiconductors, cells, energy sources"},{"c":5,"s":"Chemistry","n":"Atoms and Periodic Table","t":"Atomic models, electron, proton and neutron, isotopes, nuclear fission, states of matter, mole, chemical bonds, periodic table"},{"c":6,"s":"Chemistry","n":"Reactions, Acids and Metals","t":"Types of reactions, oxidation and reduction, acids, bases and salts, pH and indicators, solutions, metals and nonmetals, gases, hard water"},{"c":7,"s":"Chemistry","n":"Organic Chemistry and Fuels","t":"Hydrocarbons, alcohols, aldehydes and ketones, organic acids, coal and petroleum, engines, soap, plastics and polymers, proteins"},{"c":8,"s":"Biology","n":"Cell Biology and Genetics","t":"Cell structure and organelles, cell respiration, chromosomes, DNA and genes, Mendel, genetic code, evolution"},{"c":9,"s":"Biology","n":"Plant Biology","t":"Photosynthesis, transpiration, plant hormones, plant tissues, flower, fruit and seed, plant groups, plant nutrition, manure and fertilisers"},{"c":10,"s":"Biology","n":"Human Body","t":"Digestion, breathing, blood and circulation, kidneys and excretion, brain and nerves, sense organs, glands and hormones, reproduction"},{"c":11,"s":"Biology","n":"Nutrition and Diseases","t":"Carbohydrates, proteins and fats, vitamins, minerals, deficiency diseases, infectious diseases, immunity, medicines, food safety"},{"c":12,"s":"Biology","n":"Animals and Microorganisms","t":"Classification, bacteria and fungi, animal groups, habitats and adaptation, breathing and heart in animals, life cycles"},{"c":13,"s":"Space and technology","n":"Space Science","t":"Kepler's laws, satellites, the Sun and cosmic rays, Chandrayaan, Aditya-L1, Gaganyaan, other space missions"},{"c":14,"s":"Space and technology","n":"Science and Technology","t":"Inventions, science institutes and awards, computers, Digital India, agricultural drones, aviation"}];
 var chap=0,order=null,unlocked=false,acc=null,info=null,names={};
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 var LOCK="\uD83D\uDD12 ";
@@ -183,25 +194,37 @@ function cookieNote(){
   b.appendChild(ok);b.appendChild(no);b.style.display="flex"},20000)}
 /* ---------- chapters ---------- */
 var chips=document.getElementById("chips");
-function rebuildNames(){names={};DATA.forEach(function(d){names[d.c]=d.cn});LOCKED.forEach(function(l){if(!names[l.c])names[l.c]=l.cn})}
-function mk(label,val){
+function rebuildNames(){names={};DATA.forEach(function(d){names[d.c]=d.cn});LOCKED.forEach(function(l){if(!names[l.c])names[l.c]=l.cn});CHAPTERS.forEach(function(x){if(names[x.c])names[x.c]=x.n})}
+function mk(val,into){
  var locked=!unlocked&&val>FREE;
- var b=el("button","chip"+(locked?" locked":""),(locked?LOCK:"")+label);b.dataset.v=val;
- if(val>0)b.style.setProperty("--cc",COL[(val-1)%COL.length]);
- b.onclick=function(){if(locked){track("locked_tap",val);openOffer("new");return}track("chapter_open",val);chap=val;order=null;draw()};
- chips.appendChild(b)}
-function buildChips(){chips.innerHTML="";mk("All chapters",0);
- Object.keys(names).map(Number).sort(function(a,b){return a-b}).forEach(function(c){mk(c+". "+names[c],c)})}
+ var b=el("button","chip"+(locked?" locked":"")+(val?"":" all"));b.type="button";b.dataset.v=val;
+ if(val>0){b.style.setProperty("--cc",COL[(val-1)%COL.length]);b.appendChild(el("span","cno",String(val)));b.appendChild(el("span","cnm",names[val].replace("Microorg","Micro\u00ADorg")));if(locked)b.appendChild(el("span","clk",LOCK.trim()))}
+ else b.textContent="All chapters";
+ b.onclick=function(){pick(val)};
+ into.appendChild(b)}
+function toCards(){var bar=document.querySelector(".bar"),y=document.getElementById("hint").getBoundingClientRect().top+window.pageYOffset-bar.offsetHeight-10;window.scrollTo(0,Math.max(0,y))}
+function pick(val){if(!unlocked&&val>FREE){track("locked_tap",val);openOffer("new");return}
+ track("chapter_open",val);chap=val;order=null;document.getElementById("toc").open=false;draw();
+ toCards()}
+function buildToc(){var box=document.getElementById("tocList"),last="";box.innerHTML="";
+ CHAPTERS.forEach(function(x){if(!names[x.c])return;
+  if(x.s!==last){box.appendChild(el("div","tsub",x.s));last=x.s}
+  var lock=!unlocked&&x.c>FREE,b=el("button","trow");b.type="button";b.style.setProperty("--cc",COL[(x.c-1)%COL.length]);
+  b.appendChild(el("span","tn",String(x.c)));var m=el("span","tm");m.appendChild(el("b",null,x.n+(lock?" "+LOCK.trim():"")));m.appendChild(el("span","tt",x.t));b.appendChild(m);
+  b.onclick=function(){pick(x.c)};box.appendChild(b)})}
+function buildChips(){buildToc();chips.innerHTML="";var last="",list=Object.keys(names).map(Number).sort(function(a,b){return a-b});
+ var hd=el("div","chead");hd.appendChild(el("b",null,"Choose a chapter ("+list.length+")"));mk(0,hd);chips.appendChild(hd);
+ list.forEach(function(c){var x=CHAPTERS.filter(function(k){return k.c===c})[0];if(x&&x.s!==last){chips.appendChild(el("div","csub",x.s));last=x.s}mk(c,chips)})}
 function pool(){var t=document.getElementById("top10").checked;return DATA.filter(function(d){return (chap===0||d.c===chap)&&(!t||d.t)})}
 function lockedCount(){var n=0;LOCKED.forEach(function(l){n+=l.n});return n}
 function draw(){
  var list=document.getElementById("list");list.innerHTML="";
- Array.prototype.forEach.call(chips.children,function(b){b.classList.toggle("on",Number(b.dataset.v)===chap)});
+ Array.prototype.forEach.call(chips.querySelectorAll(".chip"),function(b){var on=Number(b.dataset.v)===chap;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)});
  var p=pool();if(order){var m={};order.forEach(function(id,i){m[id]=i});p=p.slice().sort(function(a,b){return (m[a.id]==null?1e9:m[a.id])-(m[b.id]==null?1e9:m[b.id])})}
  if(!p.length){list.appendChild(el("div","empty","No cards here."))}
  p.forEach(function(d){
   var card=el("div","card");card.style.setProperty("--cc",COL[(d.c-1)%COL.length]);
-  var meta=el("div","meta");meta.appendChild(el("span","tag",d.c+". "+d.cn));meta.appendChild(el("span",null,d.h));
+  var meta=el("div","meta");meta.appendChild(el("span","tag",d.c+". "+(names[d.c]||d.cn)));meta.appendChild(el("span",null,d.h));
   card.appendChild(meta);
   var q=el("div","q");var parts=d.s.split("_____");
   q.appendChild(document.createTextNode(parts[0]));
@@ -217,7 +240,8 @@ function draw(){
   lc.appendChild(ub);list.appendChild(lc)}
  upd();
 }
-function upd(){var all=document.querySelectorAll("#list .blank");var s=document.querySelectorAll("#list .blank.show").length;
+function upd(){var tp=document.getElementById("topics"),cx=CHAPTERS.filter(function(x){return x.c===chap})[0];tp.textContent=cx?"Topics: "+cx.t:"";tp.style.display=cx?"":"none";
+ var all=document.querySelectorAll("#list .blank");var s=document.querySelectorAll("#list .blank.show").length;
  document.getElementById("stat").textContent=s+" of "+all.length+" revealed";
  document.getElementById("hint").textContent=(chap?"Chapter "+chap+": "+names[chap]:(unlocked?"All chapters":"Free chapters 1-"+FREE))+(document.getElementById("top10").checked?" - Top 10 only":"")+" - "+all.length+" cards"}
 document.getElementById("revealAll").onclick=function(){document.querySelectorAll("#list .blank").forEach(function(b){b.classList.add("show")});upd()};
@@ -437,6 +461,7 @@ var hw=document.getElementById("how"),SEEN=false;
 try{SEEN=localStorage.getItem("sf_seen")==="1"}catch(e){}
 if(SEEN){hw.style.display="none"}
 document.getElementById("demoB").onclick=function(){var b=this;b.classList.toggle("show");document.getElementById("demoRes").textContent=b.classList.contains("show")?"That's it! Tap or click again to hide it.":"Hidden again. Tap or click to show it."};
-document.getElementById("gotit").onclick=function(){hw.style.display="none";try{localStorage.setItem("sf_seen","1")}catch(e){}window.scrollTo(0,0)};
+document.getElementById("gotit").onclick=function(){hw.style.display="none";try{localStorage.setItem("sf_seen","1")}catch(e){}toCards()};
+document.getElementById("toChaps").onclick=function(){window.scrollTo(0,Math.max(0,chips.getBoundingClientRect().top+window.pageYOffset-6))};
 document.getElementById("helpBtn").onclick=function(){track("how_open");hw.style.display="block";hw.scrollIntoView({behavior:"smooth"})};
 </script></body></html>
