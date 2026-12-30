@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Approve students - PadhakuGang</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#f3f5fa;color:#17213a}
+.wrap{max-width:640px;margin:0 auto;padding:14px}
+h1{font-size:20px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}
+button,a.b{font:inherit;font-weight:600;border:1px solid #c9d2e6;background:#fff;color:#17213a;border-radius:10px;min-height:44px;padding:9px 14px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+button:disabled{opacity:.55}
+.go{background:#177a45;border-color:#177a45;color:#fff}
+.sure{background:#b25c00;border-color:#b25c00;color:#fff}
+.quiet{color:#54607c}
+input{font:inherit;width:100%;border:1px solid #c9d2e6;border-radius:10px;padding:11px 12px;min-height:46px;background:#fff;color:inherit}
+.box,.card{background:#fff;border:1px solid #dfe5f2;border-radius:14px;padding:14px;margin-bottom:10px}
+label.k{display:flex;gap:8px;align-items:center;margin:12px 0;min-height:32px}
+label.k input{width:22px;min-height:22px;height:22px}
+.tabs{display:flex;gap:6px;margin-bottom:8px}
+.tabs button{flex:1;padding:8px 4px}
+.tabs button[aria-selected=true]{background:#1f3a8a;border-color:#1f3a8a;color:#fff}
+.name{font-weight:700;font-size:17px;overflow-wrap:anywhere}
+.sub{color:#54607c;font-size:14px;overflow-wrap:anywhere}
+.tag{display:inline-block;font-size:13px;font-weight:700;border-radius:99px;padding:2px 10px;background:#e6e9f2;margin-top:6px}
+.tag.w{background:#fff2b3}.tag.a{background:#cfeed8}.tag.n{background:#f9c9c9}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.row .go,.row .sure{flex:1;min-width:150px}
+#msg{position:sticky;top:0;z-index:2;background:#17213a;color:#fff;border-radius:10px;padding:10px 12px;margin-bottom:10px;display:flex;gap:10px;align-items:center;justify-content:space-between}
+[hidden]{display:none!important}
+.err{color:#a11d1d;margin-top:10px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <h1>Approve students</h1>
+    <div id="tools" hidden><button id="ref">Refresh</button> <button id="out" class="quiet">Sign out</button></div>
+  </div>
+
+  <form class="box" id="login" hidden>
+    <p><label for="pw">Password</label></p>
+    <input id="pw" type="password" autocomplete="current-password" required>
+    <label class="k"><input type="checkbox" id="keep"> Stay signed in on this device for 30 days</label>
+    <button class="go" id="in">Sign in</button>
+    <p class="err" id="lerr" role="alert"></p>
+  </form>
+
+  <div id="main" hidden>
+    <div id="msg" role="status" hidden><span id="msgt"></span><button id="undo" hidden>Undo</button></div>
+    <div class="tabs" role="tablist">
+      <button role="tab" data-t="wait">Waiting</button>
+      <button role="tab" data-t="ok">Approved</button>
+      <button role="tab" data-t="all">All</button>
+    </div>
+    <input id="q" type="search" placeholder="Search name or number" aria-label="Search name or number">
+    <p class="sub" id="hint" style="margin:8px 2px"></p>
+    <div id="list"></div>
+  </div>
+</div>
+<script>
+(function(){
+"use strict";
+var API="https://script.google.com/macros/s/AKfycbzcfB9TYH9VLtxQylf03_P6uWwPK7Z2YewbugbXFxGN8d8ucmnqPc-78ldhOE43cQjS/exec", KEY="pg_approve", token="", keep=false, students=[], tab="wait", busy=false, last="";
+var $=function(id){return document.getElementById(id)};
+try{token=localStorage.getItem(KEY)||"";keep=!!token}catch(e){}
+
+var ERR={wrong:"Wrong password.",locked:"Too many wrong tries. Wait 15 minutes.",
+  nopassword:"No password is set yet. In the Sheet: menu PadhakuGang, then Set approve page password.",
+  "bad action":"The Sheet script is still the old version. Deploy the new version first.",
+  already:"Already approved.",blocked:"This student is blocked. Unblock first.",changed:"This row changed. List refreshed.",
+  unknown:"Student not found. List refreshed.",noundo:"Cannot undo now.",net:"No connection. Check the internet and try again."};
+
+function call(o){
+  o.action="admin";o.product="science_facts";if(token)o.token=token;
+  return fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(o),credentials:"omit"})
+    .then(function(r){return r.json()}).catch(function(){return {ok:false,err:"net"}});
+}
+function text(e){return ERR[e]||"Something went wrong. Tap Refresh and look again."}
+function say(t,canUndo){$("msg").hidden=!t;$("msgt").textContent=t;$("undo").hidden=!canUndo}
+function showLogin(m){token="";try{localStorage.removeItem(KEY)}catch(e){}
+  $("login").hidden=false;$("main").hidden=true;$("tools").hidden=true;$("lerr").textContent=m||""}
+function load(){
+  $("hint").textContent="Loading...";
+  return call({do:"list"}).then(function(r){
+    if(r.err==="signin")return showLogin("Please sign in again.");
+    if(!r.ok){$("hint").textContent="";return say(text(r.err))}
+    students=r.students;$("login").hidden=true;$("main").hidden=false;$("tools").hidden=false;draw();
+  });
+}
+function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+function waiting(s){return s.status==="Pending"||s.status==="Renewal pending"}
+function day(ms){return ms?new Date(ms).toLocaleString("en-IN",{day:"numeric",month:"short",hour:"numeric",minute:"2-digit"}):""}
+function wa(n,msg){var a=el("a","b",msg?"Send access message":"WhatsApp");a.href="https://wa.me/91"+n+(msg?"?text="+encodeURIComponent(msg):"");a.target="_blank";a.rel="noopener";return a}
+
+function act(s,what,done){
+  if(busy)return;busy=true;say("Saving...");
+  call({do:what,whatsapp:s.wa}).then(function(r){
+    busy=false;
+    if(r.err==="signin")return showLogin("Please sign in again.");
+    if(r.ok){last=what==="undo"?"":s.wa;say(done,what!=="undo")}else say(text(r.err));
+    return load();
+  });
+}
+/* two taps for anything that changes a student: the first tap asks, the second does it */
+function twice(label,cls,ask,fn){
+  var b=el("button",cls,label),t;
+  b.onclick=function(){
+    if(b.dataset.sure){clearTimeout(t);fn();return}
+    b.dataset.sure=1;b.textContent=ask;b.classList.add("sure");
+    t=setTimeout(function(){delete b.dataset.sure;b.textContent=label;b.classList.remove("sure")},4000);
+  };
+  return b;
+}
+function card(s){
+  var c=el("div","card");
+  c.appendChild(el("div","name",s.name));
+  c.appendChild(el("div","sub",s.wa+" · "+[s.place,s.cls,s.exam].filter(Boolean).join(" · ")));
+  c.appendChild(el("div","sub",s.paidTap?"Said \"I have paid\": "+day(s.paidTap):"Registered: "+day(s.registered)+" (has not tapped paid)"));
+  var expired=s.status==="Approved"&&!s.access;
+  c.appendChild(el("span","tag "+(waiting(s)?"w":s.status==="Approved"&&!expired?"a":s.status==="Not received"||s.status==="Blocked"?"n":""),
+    expired?"Expired "+s.expiresOn:s.status+(s.access&&s.daysLeft!=null?" · "+s.daysLeft+" days left":"")));
+  var r=el("div","row");
+  if(s.status!=="Approved"&&s.status!=="Blocked")
+    r.appendChild(twice("Approve","go","Tap again: money received",function(){act(s,"approve",s.name+" approved.")}));
+  if(expired)
+    r.appendChild(el("div","sub","To renew, the student pays and taps \"I have paid\"."));
+  if(waiting(s))
+    r.appendChild(twice("Not received","","Tap again to confirm",function(){act(s,"notreceived",s.name+": marked not received.")}));
+  if(s.status==="Approved"&&!expired)
+    r.appendChild(wa(s.wa,"Hello "+s.name+", your payment is received and all chapters are open. Go to padhakugang.com/science-facts/ and tap Check status. New phone? Tap Already registered and use your number with access code "+s.code+"."));
+  r.appendChild(wa(s.wa));
+  r.appendChild(s.status==="Blocked"?twice("Unblock","","Tap again to unblock",function(){act(s,"unblock",s.name+" unblocked.")})
+                                    :twice("Block","quiet","Tap again to block",function(){act(s,"block",s.name+" blocked.")}));
+  c.appendChild(r);return c;
+}
+function draw(){
+  var q=$("q").value.trim().toLowerCase();
+  var n=students.filter(waiting).length, ok=students.filter(function(s){return s.status==="Approved"&&s.access}).length;
+  var labels={wait:"Waiting ("+n+")",ok:"Approved ("+ok+")",all:"All ("+students.length+")"};
+  [].forEach.call(document.querySelectorAll("[data-t]"),function(b){b.textContent=labels[b.dataset.t];b.setAttribute("aria-selected",b.dataset.t===tab)});
+  var list=students.filter(function(s){
+    if(q)return (s.name+" "+s.wa).toLowerCase().indexOf(q)>=0;
+    return tab==="all"||(tab==="wait"?waiting(s):s.status==="Approved"&&s.access);
+  }).sort(function(a,b){return (b.paidTap||b.registered)-(a.paidTap||a.registered)});
+  $("hint").textContent=tab==="wait"&&!q?(n?"Check the money in Paytm first, then approve.":"Nobody is waiting."):(list.length?"":"No students found.");
+  $("list").textContent="";list.forEach(function(s){$("list").appendChild(card(s))});
+}
+$("login").onsubmit=function(e){
+  e.preventDefault();$("in").disabled=true;$("lerr").textContent="";
+  call({do:"login",password:$("pw").value}).then(function(r){
+    $("in").disabled=false;
+    if(!r.ok){$("lerr").textContent=text(r.err);return}
+    token=r.token;$("pw").value="";
+    try{if($("keep").checked)localStorage.setItem(KEY,token);else localStorage.removeItem(KEY)}catch(x){}
+    say("");load();
+  });
+};
+$("ref").onclick=function(){say("");load()};
+$("out").onclick=function(){call({do:"logout"});say("");showLogin("Signed out.")};
+$("undo").onclick=function(){act({wa:last},"undo","Undone.")};
+$("q").oninput=draw;
+[].forEach.call(document.querySelectorAll("[data-t]"),function(b){b.onclick=function(){tab=b.dataset.t;$("q").value="";draw()}});
+document.addEventListener("visibilitychange",function(){if(!document.hidden&&token&&!busy)load()});
+if(token)load();else showLogin();
+})();
+</script>
+</body>
+</html>
