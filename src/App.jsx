@@ -27,10 +27,6 @@ function App() {
   return (
     <UserContext.Provider value = {{ nickname : "guest"}}> 
     <div>
-      {/* Preview banner - remove at the soft launch */}
-      <div className="pg-preview">
-        Preview · opening soon
-      </div>
       <Nav />
 
       {/* the key restarts the soft page-entry animation on every page change */}
