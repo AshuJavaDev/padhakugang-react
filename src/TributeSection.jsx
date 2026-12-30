@@ -199,7 +199,9 @@ function TributeSection() {
             <div className="pg-tribute-companion-grid">
               {companions.map((c) => (
                 <article key={c.id} className="pg-tribute-companion-card">
-                  <img src={c.photoUrl} alt={c.name} />
+                  {c.photoUrl
+                    ? <img src={c.photoUrl} alt={c.name} onError={(e) => { e.currentTarget.style.visibility = 'hidden' }} />
+                    : <span className="pg-tribute-initial" aria-hidden="true">{(c.name || '').trim().charAt(0)}</span>}
                   <div className="pg-tribute-companion-copy">
                     <h3>{c.name}</h3>
                     <span className="pg-tribute-badge">{GROUPS[c.category]}</span>

@@ -380,7 +380,7 @@
 
 .pg-tribute-message-meta time {
   color: var(--pg-muted);
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .pg-tribute-message-card > p {
@@ -469,3 +469,4 @@
 .pg-tribute-story { white-space: pre-wrap; line-height: 1.7; }
 .pg-tribute-report { min-height: 40px; border: 0; background: none; color: #5a657c; cursor: pointer; }
 .pg-tribute-closed { color: #5a657c; }
+.pg-tribute-initial { flex: none; display: grid; place-items: center; width: 64px; height: 64px; border-radius: 14px; background: #e6edfc; color: #1457e6; font-size: 26px; font-weight: 700; }

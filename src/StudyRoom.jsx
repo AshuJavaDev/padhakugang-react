@@ -7,6 +7,7 @@ import { ROOMS, STAGES, roomLabel, canJoin, roomsForStage, openToText, titledNam
 import { useDm, DmPanel } from "./DmPanel";   // #3 DM
 import { API_URL } from "./config";   // deploy: backend address in one place
 import RoomFiles from "./RoomFiles.jsx";   // Files tab
+import ChatBox from './ChatBox.jsx'
 import RoomWelcome from "./RoomWelcome.jsx";   // card 24
 import RoomRulesBox, { hasAcceptedRules } from "./RoomRulesBox.jsx";   // card 24
 import WhatsAppSave from "./WhatsAppSave.jsx";
@@ -1209,7 +1210,7 @@ function StudyRoom() {
                         {rulesAccepted
                             ? <RoomWelcome key={joinData.room} roomId={joinData.room} />
                             : <RoomRulesBox onAccept={() => setRulesAccepted(true)} />}
-                        <div className="pg-msgs">
+                        <ChatBox count={messages.length}>
                             {messages.map((msg, index) => {
                                 if (msg.type === "MENTOR_CHAT") {
                                     return (
@@ -1273,7 +1274,7 @@ function StudyRoom() {
                                     </p>
                                 );
                             })}
-                        </div>
+                        </ChatBox>
 
                         <input
                             type="file"

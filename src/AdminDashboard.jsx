@@ -1,3 +1,4 @@
+import ChatBox from './ChatBox.jsx'
 import React, { useState, useEffect } from "react";
 import { Navigate, useNavigate } from "react-router-dom";
 import { readAdminSession, clearAdminSession, adminFetch } from "./adminAuth.js";
@@ -618,7 +619,9 @@ function AdminDashboard() {
               <p style={{ color: "#51607d" }}>No messages yet in this room.</p>
             )}
 
-                       {chatMessages.map((msg, index) => {
+            {chatMessages.length > 0 && (
+            <ChatBox count={chatMessages.length}>
+            {chatMessages.map((msg, index) => {
               const fromMentor = msg.type === "MENTOR_CHAT";
               return (
                 <div
@@ -651,6 +654,8 @@ function AdminDashboard() {
                 </div>
               );
             })}
+            </ChatBox>
+            )}
 
             {/* E3 1b: mentor reply box */}
             <div style={{ display: "flex", gap: 6, marginTop: 10 }}>
