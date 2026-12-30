@@ -25,9 +25,9 @@ if (-not (Test-Path "dist\index.html")) { throw "dist\index.html not found after
 
 Write-Host ""
 Write-Host "[2/3] Uploading to the server..." -ForegroundColor Cyan
-ssh $Server "rm -rf /var/www/padhakugang-new"
+ssh -o ConnectTimeout=20 $Server "rm -rf /var/www/padhakugang-new"
 if ($LASTEXITCODE -ne 0) { throw "Could not reach the server - check the internet / VPN." }
-scp -r dist "${Server}:/var/www/padhakugang-new"
+scp -o ConnectTimeout=20 -r dist "${Server}:/var/www/padhakugang-new"
 if ($LASTEXITCODE -ne 0) { throw "Upload failed. The live site is unchanged." }
 
 Write-Host ""

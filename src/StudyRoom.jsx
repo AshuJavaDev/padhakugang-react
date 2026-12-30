@@ -1160,8 +1160,11 @@ function StudyRoom() {
                             key={tab.id}
                             onClick={() => switchTab(tab.id)}
                             style={{
-                                flex: 1,
-                                padding: "8px 4px",
+                                flex: "1 1 auto",          // a longer word gets more room, so "Messages" stays on one line
+                                padding: "8px 2px",
+                                whiteSpace: "nowrap",
+                                fontSize: "clamp(12px, 3.6vw, 18px)",
+                                minHeight: 44,
                                 border: "none",
                                 borderBottom:
                                     activeTab === tab.id ? "3px solid #1457e6" : "3px solid #ddd",
