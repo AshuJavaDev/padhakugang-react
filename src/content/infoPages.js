@@ -236,7 +236,7 @@ export const PAGES = {
   },
   privacy: {
     title: "Privacy Policy",
-    updated: "29 November 2026",
+    updated: "30 December 2026",
     intro: [
       "Your privacy matters to us.",
       "This Privacy Policy explains what information PadhakuGang collects, why we use it, and how you can request correction or deletion."
@@ -267,6 +267,10 @@ export const PAGES = {
           { type: "paragraph", text: "If you forget your Study Partner code and ask for it, we email it to the Gmail address you gave with your request." },
           { type: "paragraph", text: "Notes: a note you share, with its title and your room name, is shown to people in that room until a mentor removes it. Ask us to remove yours at any time. Likes are counted once per device." },
           { type: "paragraph", text: "Room board: what you write in a post or reply, with the name you give, can be read by everyone. Posts are removed after 60 days, or earlier with your post code." },
+          { type: "paragraph", text: "Polls: your vote is counted once per device, without your name. Polls and votes are deleted after 30 days." },
+          { type: "paragraph", text: "Study Partner: we keep the answers in your request, the contact you chose to share, and the IP address it was sent from, to match students and look into reports." },
+          { type: "paragraph", text: "Reports: when someone reports a private chat, the last messages of that chat are saved with the report so that a mentor can judge it." },
+          { type: "paragraph", text: "Voice answers on the Practice Hub: the recording is sent through our server to an outside speech-to-text service (Google Gemini, or Deepgram if Gemini is not available) to turn it into text." },
           { type: "paragraph", text: "[REVIEW] Lawyer: confirm the consent wording for the WhatsApp number, the two-year retention and the way to withdraw." },
           { type: "subheading", text: "Your activity:" },
           {
@@ -283,7 +287,8 @@ export const PAGES = {
             type: "list",
             items: [
               "A device code stored in your browser.",
-              "IP address and upload details recorded when files are uploaded."
+              "IP address and upload details recorded when files are uploaded.",
+              "IP address recorded when a Study Partner request is made."
             ]
           },
           { type: "paragraph", text: "[REVIEW] Confirm exactly which profile details are visible to other students, who can access DMs, and whether any other technical information is collected." }
