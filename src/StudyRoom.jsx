@@ -113,7 +113,10 @@ async function shrinkImage(file) {
 function readSavedProfile() {
     try {
         const raw = localStorage.getItem(SAVED_PROFILE_KEY);
-        return raw ? JSON.parse(raw) : null;
+        const saved = raw ? JSON.parse(raw) : null;
+        // a stage that is no longer offered (hidden for launch) → ask again
+        if (saved && !STAGES.some((s) => s.id === saved.stage)) saved.stage = "";
+        return saved;
     } catch (e) {
         return null;   // storage blocked or broken data → just start empty
     }

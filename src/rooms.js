@@ -6,7 +6,7 @@
 
 // class / stage options (ids are what the backend checks)
 export const STAGES = [
-    { id: "class-6-8", label: "Class 6–8" },
+    // Class 6–8 is hidden for launch (Terms say 13+). Add it back here and in SCHOOL_STAGES after the lawyer's review.
     { id: "class-9-10", label: "Class 9–10" },
     { id: "class-11", label: "Class 11" },
     { id: "class-12", label: "Class 12" },
@@ -15,7 +15,7 @@ export const STAGES = [
     { id: "graduate", label: "Graduate / Working / Other aspirant" },
 ];
 
-const SCHOOL_STAGES = ["class-6-8", "class-9-10"];
+const SCHOOL_STAGES = ["class-9-10"];
 const SENIOR_STAGES = ["class-11", "class-12", "dropper"];
 const ADULT_STAGES = ["college", "graduate"];
 

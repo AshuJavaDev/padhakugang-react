@@ -1,7 +1,7 @@
 // Approved copy from room-texts.md and room-rules.md. Keep wording unchanged.
 export const ROOM_TEXTS = {
   "school-study": {
-    welcomeTitle: "Chhote Toppers — Class 6–10",
+    welcomeTitle: "Chhote Toppers — Class 9–10",
     welcomeLines: ["Welcome, Chhote Topper! Be kind to everyone. Share study notes and ask the mentor when you're stuck."],
     starterPrompts: [
       "Which subject are you studying today?",

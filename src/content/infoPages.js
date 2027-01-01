@@ -624,11 +624,11 @@ export const PAGES = {
       },
       {
         "q": "Is there a separate space for school students?",
-        "a": "Yes. Class 6–10 students have separate school-only rooms, away from exam/adult rooms. Never share your phone number, home address or other personal details."
+        "a": "Yes. Class 9–10 students have separate school-only rooms, away from exam/adult rooms. Never share your phone number, home address or other personal details."
       },
       {
         "q": "क्या school students के लिए अलग rooms हैं?",
-        "a": "हाँ। Class 6–10 के लिए अलग school-only rooms हैं, जो exam/adult rooms से अलग हैं। अपना phone number, घर का पता या दूसरी निजी जानकारी कभी शेयर न करें।"
+        "a": "हाँ। Class 9–10 के लिए अलग school-only rooms हैं, जो exam/adult rooms से अलग हैं। अपना phone number, घर का पता या दूसरी निजी जानकारी कभी शेयर न करें।"
       },
       {
         "q": "I feel very stressed or low. Who can I talk to?",
@@ -668,7 +668,7 @@ export const PAGES = {
         blocks: [
           { type: "paragraph", text: "Studying for an exam can feel lonely. You may spend hours with your books and still wish you had someone to ask a quick question, share a useful note with, or simply say, “Let's study together.” That's why PadhakuGang exists." },
           { type: "paragraph", text: "PadhakuGang is a friendly online study-room community for students across India. Choose a room for your exam or class, enter a nickname and start chatting—no account or password needed. Meet students preparing for similar goals, discuss GK, Maths, NCERT and other subjects, and share notes or PDFs that you have permission to share. You can also ask questions in room chat, where volunteer mentors and fellow students may help." },
-          { type: "paragraph", text: "School students in Class 6–10 have separate rooms. We want every student to feel welcome, respected and comfortable saying no to unwanted messages." },
+          { type: "paragraph", text: "School students in Class 9–10 have separate rooms. We want every student to feel welcome, respected and comfortable saying no to unwanted messages." },
           { type: "paragraph", text: "Our promise is simple: 100% free, no ads in your way, study together." },
           { type: "paragraph", text: "We are Padhakus too. PadhakuGang is built in Dhanbad, Jharkhand, by Padhakus who spent years preparing for competitive exams, and we built the study room we wished we had." }
         ]
@@ -679,7 +679,7 @@ export const PAGES = {
         blocks: [
           { type: "paragraph", text: "अकेले exam की तैयारी करना कभी-कभी मुश्किल लगता है। घंटों पढ़ने के बाद भी मन करता है कि कोई हो जिससे छोटा-सा सवाल पूछ सकें, अच्छे notes शेयर कर सकें या बस कह सकें, “चलो, साथ पढ़ते हैं।” इसी सोच से PadhakuGang बना है।" },
           { type: "paragraph", text: "PadhakuGang पूरे भारत के छात्रों के लिए एक दोस्ताना online study-room community है। अपना exam या class चुनें, nickname डालें और chat शुरू करें। Account या password की ज़रूरत नहीं। एक जैसी तैयारी कर रहे छात्रों से मिलें, GK, Maths, NCERT और दूसरे subjects पर चर्चा करें, और वे notes या PDFs शेयर करें जिनकी आपको अनुमति है। Room chat में सवाल भी पूछ सकते हैं; volunteer mentors और दूसरे छात्र मदद कर सकते हैं।" },
-          { type: "paragraph", text: "Class 6–10 के बच्चों के लिए अलग school rooms हैं। हम चाहते हैं कि हर छात्र को यहाँ सम्मान मिले और वह किसी अनचाहे message को बिना झिझक मना कर सके।" },
+          { type: "paragraph", text: "Class 9–10 के बच्चों के लिए अलग school rooms हैं। हम चाहते हैं कि हर छात्र को यहाँ सम्मान मिले और वह किसी अनचाहे message को बिना झिझक मना कर सके।" },
           { type: "paragraph", text: "हमारा सीधा वादा है: 100% फ्री, पढ़ाई के बीच परेशान करने वाले ads नहीं, साथ मिलकर पढ़ाई।" },
           { type: "paragraph", text: "हम भी पढ़ाकू हैं। PadhakuGang को झारखंड के धनबाद में उन पढ़ाकुओं ने बनाया है जिन्होंने कई साल competitive exams की तैयारी की, और हमने वही study room बनाया जो हमें खुद चाहिए था।" },
           { type: "paragraph", text: "---" }
